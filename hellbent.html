@@ -4,421 +4,488 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hellbent | Ben Ho</title>
+    <meta name="description" content="Hellbent, a third-person action roguelike on Steam. Devlog by Ben Ho: two-handed combat, elemental reactions, the Library hub and more.">
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        .project-detail-section { padding: 8rem 2rem 4rem; max-width: 1000px; margin: 0 auto; }
-        .project-header-img { width: 100%; max-height: 450px; object-fit: cover; border-radius: 8px; border: 1px solid #334155; margin-bottom: 2rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .project-meta { display: flex; gap: 2rem; margin-bottom: 2rem; color: var(--text-muted); border-bottom: 1px solid #334155; padding-bottom: 1.5rem; flex-wrap: wrap; }
-        .meta-item strong { color: var(--text-main); display: block; margin-bottom: 0.25rem; }
-        .project-body h3 { color: var(--accent-color); margin: 3rem 0 1rem; font-size: 1.5rem; }
-        .project-body ul { margin-left: 1.5rem; color: var(--text-muted); margin-bottom: 2rem; }
-        .project-body li { margin-bottom: 0.75rem; }
-        .back-link { display: inline-block; margin-bottom: 1.5rem; color: var(--accent-color); text-decoration: none; font-weight: 600; }
-        .back-link:hover { color: var(--accent-hover); }
-        
-        /* Gallery Styles */
-        .ui-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1.5rem; margin-bottom: 2rem; }
-        .ui-item { background-color: var(--card-bg); padding: 1rem; border-radius: 8px; border: 1px solid #334155; }
-        .ui-item img { width: 100%; height: auto; border-radius: 4px; border: 1px solid #111; margin-bottom: 1rem; }
-        .ui-item p { text-align: center; font-size: 0.95rem; font-weight: 500; color: var(--text-main); margin-bottom: 0.25rem; }
-        .ui-item span { display: block; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
-
-        /* Video Embed Styles */
-        .video-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 1.5rem; margin-bottom: 2rem; }
-        .video-item { background-color: var(--card-bg); padding: 1rem; border-radius: 8px; border: 1px solid #334155; display: flex; flex-direction: column; }
-        .video-item iframe { width: 100%; aspect-ratio: 16/9; border-radius: 4px; border: none; margin-bottom: 1rem; }
-        .video-item p { text-align: center; font-size: 0.95rem; font-weight: 500; color: var(--text-main); margin-bottom: 0.25rem; }
-        .video-item span { display: block; text-align: center; font-size: 0.85rem; color: var(--text-muted); }
-
-        /* Latest updates */
-        .ui-item.wide { grid-column: 1 / -1; }
-        .update-badge { display: inline-block; background: var(--card-bg); border: 1px solid #334155; color: var(--accent-color); font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; padding: 0.2rem 0.7rem; border-radius: 999px; margin-bottom: 0.5rem; }
-        .project-body h4 { color: var(--text-main); font-size: 1.1rem; margin: 2rem 0 0.5rem; }
-        .tuning-table { width: 100%; border-collapse: collapse; margin: 1.25rem 0 2rem; font-size: 0.95rem; }
-        .tuning-table th, .tuning-table td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid #334155; vertical-align: top; }
-        .tuning-table th { color: var(--accent-color); font-weight: 600; }
-        .tuning-table td { color: var(--text-muted); }
-        .tuning-table td:first-child { color: var(--text-main); font-weight: 600; white-space: nowrap; }
-        .gem-icons { display: block; max-width: 420px; margin: 0 auto 1rem; image-rendering: pixelated; }
-
-        /* Floating table of contents: fixed on the left, slides away leaving only the arrow tab */
-        .project-body h3[id], .project-body h4[id] { scroll-margin-top: 6rem; }
-        .toc-float { position: fixed; left: 0; top: 7rem; z-index: 900; display: flex; align-items: flex-start; transform: translateX(0); transition: transform 0.3s ease; }
-        .toc-float.collapsed { transform: translateX(-100%); }
-        .toc-panel { width: 270px; max-height: calc(100vh - 9rem); overflow-y: auto; background-color: var(--card-bg); border: 1px solid #334155; border-left: none; border-radius: 0 8px 8px 0; padding: 1rem 1.1rem 1rem 1rem; box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
-        .toc-title { color: var(--accent-color); font-weight: 600; font-size: 0.95rem; margin-bottom: 0.6rem; }
-        .toc-panel ol { margin: 0 0 0 1.2rem; color: var(--text-muted); font-size: 0.88rem; }
-        .toc-panel ol ol { margin-top: 0.3rem; margin-bottom: 0.3rem; list-style-type: lower-alpha; }
-        .toc-panel li { margin-bottom: 0.3rem; line-height: 1.35; }
-        .toc-panel a { color: var(--text-main); text-decoration: none; }
-        .toc-panel a:hover { color: var(--accent-color); }
-        .toc-panel a.active { color: var(--accent-color); font-weight: 600; }
-        .toc-new { display: inline-block; margin-left: 0.3rem; padding: 0 0.45rem; border-radius: 999px; border: 1px solid var(--accent-color); color: var(--accent-color); font-size: 0.65rem; font-weight: 600; vertical-align: middle; }
-        .toc-toggle { flex: none; width: 34px; height: 56px; margin-top: 0.5rem; background-color: var(--card-bg); border: 1px solid #334155; border-left: none; border-radius: 0 8px 8px 0; color: var(--accent-color); cursor: pointer; box-shadow: 6px 6px 18px rgba(0,0,0,0.35); }
-        .toc-toggle:hover { color: var(--accent-hover); }
-        .toc-toggle i { transition: transform 0.3s ease; }
-        /* The tab is a child of the sliding box, so it moves with it; keep it on screen when collapsed */
-        .toc-float.collapsed .toc-toggle { transform: translateX(100%); }
-        .toc-float.collapsed .toc-toggle i { transform: rotate(180deg); }
-        @media (max-width: 600px) { .toc-panel { width: 230px; } }
-        @media (prefers-reduced-motion: reduce) { .toc-float, .toc-toggle i { transition: none; } }
-    </style>
 </head>
 <body>
+    <div class="tide" aria-hidden="true"></div>
 
-    <header>
-        <nav class="navbar">
-            <a href="index.html" class="logo"><span>[</span>Ben Ho<span>]</span></a>
-            <ul class="nav-links">
-                <li><a href="index.html#projects">Back to Portfolio</a></li>
-            </ul>
-        </nav>
-    </header>
+    <nav class="cmd" aria-label="Main">
+        <a href="index.html" class="cmd-logo">Ben Ho</a>
+        <ul>
+            <li style="--i:0"><a href="index.html#profile">Profile</a></li>
+            <li style="--i:1"><a href="index.html#projects">Projects</a></li>
+            <li style="--i:2"><a href="hellbent.html" aria-current="page">Hellbent</a></li>
+            <li style="--i:3"><a href="index.html#skills">Skills</a></li>
+            <li style="--i:4"><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-    <!-- Floating table of contents: fixed on the left, collapses to just the arrow tab -->
+    <!-- Floating contents list: on the right, folds away to its tab -->
     <aside class="toc-float" id="contents" aria-label="On this page">
+        <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="true" aria-controls="toc-panel" aria-label="Hide the contents list">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
         <nav class="toc-panel" id="toc-panel">
-            <p class="toc-title"><i class="fa-solid fa-list"></i> On this page</p>
+            <p class="toc-title">On this page</p>
             <ol>
-                <li><a href="#key-contributions">Key Contributions</a></li>
-                <li><a href="#ui-evolution">UI/UX Evolution</a></li>
-                <li><a href="#dynamic-interface">Dynamic Interface &amp; Player Feedback</a></li>
-                <li><a href="#advanced-ui">Advanced UI Systems: Localization &amp; Keybinds</a></li>
-                <li><a href="#latest-updates">Latest Updates <span class="toc-new">New</span></a>
+                <li><a href="#overview">What I do on Hellbent</a></li>
+                <li><a href="#two-hands">v0.1.5: The Two Hands Update <span class="toc-new">New</span></a>
                     <ol>
-                        <li><a href="#mana">Mana System &amp; HUD</a></li>
-                        <li><a href="#gem-tiers">Gem Quality Tiers, Merging &amp; Shrines</a></li>
-                        <li><a href="#gem-arrivals">&ldquo;Hellbent&rdquo; Gem Arrivals</a></li>
-                        <li><a href="#combat-feel">Combat Feel &amp; Level-Up Polish</a></li>
-                        <li><a href="#attunement">The Attunement Gem: Elemental Fighting Styles</a></li>
-                        <li><a href="#main-menu">Main Menu: Glowing Eyes &amp; Transition</a></li>
-                        <li><a href="#spawn-intro">Spawn Intro &amp; Camera Fixes</a></li>
+                        <li><a href="#hands">Two buttons, two hands</a></li>
+                        <li><a href="#reactions">Elemental reactions</a></li>
+                        <li><a href="#guard-swift">Guard and Swift gauntlets</a></li>
+                        <li><a href="#spirit-bow">The Spirit Bow</a></li>
+                        <li><a href="#library">The Library</a></li>
+                        <li><a href="#ui-rework">UI rework</a></li>
+                        <li><a href="#achievements">Steam achievements</a></li>
+                        <li><a href="#behind">Behind the scenes</a></li>
                     </ol>
                 </li>
-                <li><a href="#next-steps">Ongoing Development &amp; Next Steps</a></li>
+                <li><a href="#november">November: bosses, tutorial and sound <span class="toc-new">New</span></a></li>
+                <li><a href="#october">October: mana, gems and game feel</a>
+                    <ol>
+                        <li><a href="#mana">Mana system and HUD</a></li>
+                        <li><a href="#gem-tiers">Gem tiers, merging and shrines</a></li>
+                        <li><a href="#gem-arrivals">Gem arrivals</a></li>
+                        <li><a href="#combat-feel">Combat feel and level-ups</a></li>
+                        <li><a href="#attunement">The Attunement gem</a></li>
+                        <li><a href="#main-menu">Main menu</a></li>
+                        <li><a href="#spawn-intro">Spawn intro and camera</a></li>
+                    </ol>
+                </li>
+                <li><a href="#ui-evolution">Where the UI started</a></li>
+                <li><a href="#next-steps">What's next</a></li>
             </ol>
         </nav>
-        <button type="button" class="toc-toggle" id="toc-toggle" aria-expanded="true" aria-controls="toc-panel" aria-label="Hide the contents list">
-            <i class="fa-solid fa-chevron-left"></i>
-        </button>
     </aside>
 
-    <section class="project-detail-section">
-        <a href="index.html#projects" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Projects</a>
-        
-        <img src="Header.png" alt="Hellbent Action RPG" class="project-header-img">
-        
-        <h1 style="font-size: 3rem; margin-bottom: 1rem;">Hellbent</h1>
-        
-        <div class="project-meta">
-            <div class="meta-item">
-                <strong>Role</strong>
-                Gameplay & UI/UX Programmer
-            </div>
-            <div class="meta-item">
-                <strong>Engine & Tools</strong>
-                Unity, C#, URP
-            </div>
-            <div class="meta-item">
-                <strong>Status</strong>
-                Ongoing Development
-            </div>
-        </div>
+    <div class="page">
+        <section class="project-detail-section">
+            <header class="detail-hero">
+                <video data-loop autoplay muted loop playsinline preload="metadata" poster="media/hellbent/hb-twin-overload.jpg" aria-hidden="true">
+                    <source src="media/hellbent/hellbent-loop.mp4" type="video/mp4">
+                </video>
+                <a href="index.html#projects" class="back-link"><i class="fa-solid fa-arrow-left"></i> All projects</a>
+                <h1 class="detail-title">Hellbent</h1>
+                <p class="detail-lede">A third-person action roguelike about a knight with no sword. He takes the gauntlets of the knights who fell before him and fights through the Dungeon, the Caves and Hell itself, one fist at a time.</p>
+                <a href="https://store.steampowered.com/app/4694770/HELLBENT/" target="_blank" rel="noopener" class="btn"><i class="fa-brands fa-steam"></i> Hellbent on Steam</a>
+            </header>
 
-        <div class="project-body">
-            <p><strong>Hellbent</strong> is an action RPG emphasizing complex combat mechanics, deep modular equipment, and challenging boss encounters. As a core programmer on the project, my responsibilities span both the underlying gameplay architecture and the player-facing user interfaces.</p>
-
-            <div style="margin: 3rem 0;">
-                <iframe width="100%" height="500" src="https://www.youtube.com/embed/2W4Hzh22zmk" title="Hellbent Gameplay Trailer" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.5);"></iframe>
+            <div class="project-meta">
+                <div class="meta-item"><strong>Role</strong>Gameplay programmer, combat and systems designer</div>
+                <div class="meta-item"><strong>Engine and tools</strong>Unity 6, C#, URP, FMOD, Steamworks</div>
+                <div class="meta-item"><strong>Status</strong>On Steam, version 0.1.5, in active development</div>
             </div>
 
-            <h3 id="key-contributions">Key Contributions</h3>
-            <ul>
-                <li><strong>Controller Support:</strong> Implemented comprehensive controller support, ensuring seamless input mapping and intuitive navigation across all gameplay and menu systems.</li>
-                <li><strong>Modular Equipment Systems:</strong> Developed scalable inventory and equipment systems that allow for dynamic gear swapping and stat adjustments during gameplay.</li>
-                <li><strong>Advanced UI/UX Implementation:</strong> Built responsive and intuitive user interfaces for inventory management, player stats, and combat HUDs.</li>
-                <li><strong>Resource &amp; Progression Systems:</strong> Designed and built a mana system, a gem quality-tier system with drag-to-merge crafting and one-time shrine upgrades, and a passive &ldquo;Attunement&rdquo; gem that changes how each elemental gauntlet fights.</li>
-                <li><strong>Game Feel &amp; Polish:</strong> Tuned hit-stop, flashes, camera nudges, rumble and slow motion into one combat feedback layer, plus themed VFX for gem arrivals, charged attacks, level-ups and the main menu.</li>
-                <li><strong>International Localization:</strong> Engineered robust localization systems utilizing the Unity Localization package to seamlessly support multiple languages, including German, Japanese, and Simplified Chinese for global accessibility.</li>
-            </ul>
-
-            <h3 id="ui-evolution">UI/UX Evolution</h3>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">A major focus of my work involved iterating on the game's interface to improve player clarity and thematic consistency. Below is a comparison showing the transition from early functional blockouts to the finalized, stylized UI.</p>
-
-            <div class="ui-gallery">
-                <div class="ui-item">
-                    <img src="before1.jpg" alt="Early Settings Menu Prototype">
-                    <p>Settings Menu (Prototype)</p>
-                    <span>Early layout focusing on basic functionality and logic.</span>
+            <div class="project-body">
+                <div class="trailer">
+                    <iframe src="https://www.youtube.com/embed/2W4Hzh22zmk" title="Hellbent gameplay trailer" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
                 </div>
-                <div class="ui-item">
-                    <img src="image2.png" alt="Final Settings Menu">
-                    <p>Settings Menu (Refined)</p>
-                    <span>Final iteration featuring custom sliders, parchment aesthetics, and clear typography.</span>
+
+                <h3 id="overview">What I do on Hellbent</h3>
+                <p>Hellbent is a melee-first roguelike: every punch is one of the knight's two hands, each hand can carry its own element, and the two react. I program and design most of what happens between the player's buttons and the enemy's health bar, and the systems that carry a player from one run to the next.</p>
+                <ul>
+                    <li><strong>Combat:</strong> the two-handed melee system, the Twin Strike, charged heavies, the Guard and Swift gauntlets, and the Spirit Bow.</li>
+                    <li><strong>Elements and reactions:</strong> five elements, seven reactions between them, and the build-up rules that decide when they go off.</li>
+                    <li><strong>Bosses:</strong> boss AI, intro cutscenes and dialogue, including the final boss.</li>
+                    <li><strong>Progression:</strong> gems with five quality tiers and merging, a mana economy, and the Library hub with permanent upgrades and accessories.</li>
+                    <li><strong>Game feel:</strong> hit-stop, flashes, camera knocks, rumble and slow motion as one feedback layer, plus the effects that sell each hit.</li>
+                    <li><strong>Interfaces and accessibility:</strong> the character screen, the HUD and menus, full controller support and rebinding, size settings, and localization in five languages.</li>
+                    <li><strong>Shipping:</strong> Steam integration and achievements, and the save and checkpoint systems.</li>
+                </ul>
+
+                <h3 id="two-hands">v0.1.5: The Two Hands Update</h3>
+                <span class="update-badge">November 2026</span>
+                <p>The biggest update so far. Melee was rebuilt around one rule, the left button is the left fist and the right button is the right fist, and everything else grew out of that: a two-handed finisher, two new gauntlets that replace the roll, elemental reactions that build up as you fight, a bow, and a place to rest between runs.</p>
+
+                <h4 id="hands">Two buttons, two hands</h4>
+                <div class="ui-gallery">
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-twin-overload.jpg" alt="The knight striking with both fists as fire and lightning build up on an enemy" loading="lazy">
+                        <p>Each fist carries its own element</p>
+                        <span>Fire on one hand, lightning on the other: the pips over the enemy fill from both sides.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-overload-burst.jpg" alt="An Overload explosion going off in a dungeon room" loading="lazy">
+                        <p>Twin Strike sets it off</p>
+                        <span>Both fists come down together and the build-up explodes into an Overload.</span>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="tuning-table">
+                        <thead><tr><th>Attack</th><th>How</th><th>Damage</th></tr></thead>
+                        <tbody>
+                            <tr><td>Punch</td><td>Tap a hand. It goes out the moment the button goes down.</td><td>1&times; that hand's damage</td></tr>
+                            <tr><td>Heavy</td><td>Hold a hand. Still held after 0.16 s, the punch is drawn back into a charge and its stamina is given back.</td><td>2&times;, up to +50% at full charge</td></tr>
+                            <tr><td>Twin Strike</td><td>Both hands within 0.12 s.</td><td>1&times; from each fist</td></tr>
+                            <tr><td>Swift jab</td><td>Tap a hand wearing a Swift gauntlet.</td><td>0.7&times;</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <ul>
+                    <li><strong>Alternating is the rhythm:</strong> each hand cycles its own three punches, and the same hand twice within 1.2 s plays at 85% speed because its arm isn't back yet. Alternating, a punch lands about every 0.55 s.</li>
+                    <li><strong>Damage is per hand:</strong> each fist uses its own gauntlet's damage, so swapping one gauntlet changes one hand.</li>
+                    <li><strong>Every attack for both hands:</strong> running and jump attacks that only had a right-handed animation are mirrored for the left.</li>
+                    <li><strong>Fixes on the way:</strong> charged heavies had never actually added their bonus damage, and some punches waited for the previous animation to finish blending. Punches now fade straight into each other.</li>
+                </ul>
+
+                <h4 id="reactions">Elemental reactions, rebuilt</h4>
+                <p>Two different elements, one on each hand, react. Every elemental hit builds its element up on the enemy, shown as one row of pips over its head: the left hand fills it from the left, the right from the right, and they meet in the middle. Reaction damage is a share of the damage that built it up, so a slow heavy hitter and a quick one get the same value.</p>
+                <div class="ui-gallery">
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-firestorm.jpg" alt="A Firestorm reaction setting a group of enemies alight" loading="lazy">
+                        <p>Firestorm</p>
+                        <span>Fire and wind: everything within 5 m burns.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-tempest.jpg" alt="A Tempest reaction arcing lightning through a corridor" loading="lazy">
+                        <p>Tempest</p>
+                        <span>Lightning and wind: a bolt that leaps to five enemies.</span>
+                    </div>
+                </div>
+                <div class="table-wrap">
+                    <table class="tuning-table">
+                        <thead><tr><th>Pair</th><th>Reaction</th><th>What it does</th></tr></thead>
+                        <tbody>
+                            <tr><td>Fire + Ice</td><td>Shatter</td><td>A 40% burst on the target.</td></tr>
+                            <tr><td>Fire + Lightning</td><td>Overload</td><td>A 25% explosion, 4 m wide.</td></tr>
+                            <tr><td>Fire + Wind</td><td>Firestorm</td><td>Everything within 5 m burns at 7% per second for 4 s.</td></tr>
+                            <tr><td>Ice + Lightning</td><td>Superconduct</td><td>20%, and locks the target up for 1.8 s (0.8 s on bosses).</td></tr>
+                            <tr><td>Ice + Wind</td><td>Blizzard</td><td>12% and 4 frost stacks to everything within 5 m.</td></tr>
+                            <tr><td>Lightning + Wind</td><td>Tempest</td><td>18%, leaping to five enemies up to 8 m apart.</td></tr>
+                            <tr><td>Earth + any</td><td>Crystallise</td><td>20%, and a crystal shield that takes the player's next hit.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <ul>
+                    <li><strong>Who reacts when:</strong> small enemies react on their own after three hits. Tough enemies need three of each element and bosses five, and then they wait, <em>primed</em>, for a Twin Strike or a fully drawn arrow. A gold double-fist sign shows it, and the first time it happens a hint teaches the Twin Strike.</li>
+                    <li><strong>Nothing is wasted:</strong> when an enemy dies, its build-up flies to the nearest living enemy within 5 m.</li>
+                    <li><strong>Strength:</strong> reactions are worth &times;0.6 with no Attunement, and each attuned gauntlet adds more depending on its gem's tier, up to &times;2.</li>
+                    <li><strong>Elements on their own:</strong> elements now do something without the Attunement gem (burns, frost, chain lightning, poise armour, faster charges), and wearing the same element on both hands gives a resonance bonus instead of a reaction.</li>
+                    <li><strong>Readable:</strong> burn, frost and shock show over the enemy as small boxes whose rim is a clock running down, with the stack count in the corner, and each reaction calls out its name.</li>
+                </ul>
+
+                <h4 id="guard-swift">Guard and Swift gauntlets</h4>
+                <p>Two gauntlets that take over the roll button and change how the whole character plays. Neither has an element of its own; an infusion gem gives it one.</p>
+                <div class="ui-gallery">
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-parry.jpg" alt="The knight facing enemies with a hint to hold to block and press as a hit lands to parry" loading="lazy">
+                        <p>Guard: block and parry</p>
+                        <span>The first time a Guard gauntlet is worn, the hint teaches both.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-swift.jpg" alt="The knight jabbing quickly between enemies" loading="lazy">
+                        <p>Swift: jabs and a quick step</p>
+                        <span>Cheap, fast jabs on one hand while the other keeps its own punches.</span>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>Guard:</strong> held up, hits do 35% of their damage. Raised within 0.22 s of a hit, it parries: the hit does nothing and the world slows to 5% for a second while the knight keeps full speed. Raising it again within 0.5 s only blocks, so it can't be mashed. Grabs can't be blocked, but they can be parried.</li>
+                    <li><strong>Swift:</strong> jabs cost 2 stamina, never slow down for repeating a hand, and have no heavy. The quick step lasts 0.28 s, is safe for 0.22 s and leaves after-images. With Attunement, the first jab out of a step hits twice as hard and bursts with the other gauntlet's element.</li>
+                    <li><strong>Catalyst:</strong> a Swift gauntlet with no element primes the other hand instead: each bare jab adds a stack that boosts the other hand's next elemental hit or reaction.</li>
+                    <li><strong>Tuning from play:</strong> the first Swift jab was too fast to read and the quick step could be chained almost endlessly, so the jab animation was slowed and the step got a 0.3 s cooldown.</li>
+                </ul>
+
+                <h4 id="spirit-bow">The Spirit Bow</h4>
+                <div class="ui-gallery">
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-bow.jpg" alt="The knight drawing a glowing bow of light at enemies down a corridor" loading="lazy">
+                        <p>A bow of the gauntlet's element</p>
+                        <span>An arrow of light forms on the string as it draws.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-bow-bat.jpg" alt="A fully drawn arrow hitting a flying enemy" loading="lazy">
+                        <p>Fully drawn shots</p>
+                        <span>Pierce, and set off a primed reaction from range.</span>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>A toggle, not a cast:</strong> the gem's skill key turns that gauntlet into a bow of its element. It costs mana while it's out.</li>
+                    <li><strong>Two shots:</strong> tap for a quick arrow, or hold to draw for up to 2.5&times; damage. A full draw pierces and counts as a finisher.</li>
+                    <li><strong>Both hands:</strong> with the gem on both gauntlets the knight holds one two-toned bow whose arrows alternate elements, so pairs react at range too.</li>
+                    <li><strong>Poses on his own rig:</strong> the knight turns side-on and strafes while aiming, and the bow, guard and Twin Strike poses are baked onto his own skeleton by editor tools, so his hands really meet the bow and each other.</li>
+                </ul>
+
+                <h4 id="library">The Library: a hub between runs</h4>
+                <p>Every run now ends in the Library, Hell's archive, with a chapter summary of how deep you got, what you killed, and the Soul Ink you brought home. Runs start from its hellgate.</p>
+                <div class="ui-gallery">
+                    <div class="ui-item wide">
+                        <img src="media/hellbent/hb-library.jpg" alt="The Library hub, a round hall of bookshelves with a glowing pentagram on the floor" loading="lazy">
+                        <p>The Library</p>
+                        <span>A round hall of shelves, with the hellgate that starts each run on the far side.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-scribe.jpg" alt="The Scribe at a lectern with an open glowing book" loading="lazy">
+                        <p>The Scribe and the Codex</p>
+                        <span>Permanent upgrades bought with Soul Ink.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-binder.jpg" alt="A small red demon, the Binder, in an alcove of the Library" loading="lazy">
+                        <p>The Binder</p>
+                        <span>Accessories: one worn per run, each bending one roll in your favour.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-compendium.jpg" alt="The Compendium, a purple book with a skull on the cover" loading="lazy">
+                        <p>The Compendium</p>
+                        <span>Gems, gauntlets and a bestiary that fill in as you meet them.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-descend.jpg" alt="A confirm dialog in front of the hellgate asking whether to descend" loading="lazy">
+                        <p>The hellgate</p>
+                        <span>Shows what goes down with the knight before the run starts.</span>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>The Codex:</strong> nine pages of permanent upgrades, from more health and damage to extra potions, a bigger gem pouch, a better chance at rare gauntlets, and one revive per run.</li>
+                    <li><strong>Accessories that grow:</strong> each is bought once, then ranks up by the rooms you clear while wearing it (8 rooms for rank II, 20 for rank III).</li>
+                    <li><strong>Saves that survive crashes:</strong> the run is checkpointed when a chamber is cleared and when a level starts. Saves are written to a temporary file and swapped in, with a backup copy, so a crash mid-write can't break them. Progress in the Library is kept separately and survives death.</li>
+                    <li><strong>A real first-time flow:</strong> new players start in a rebuilt tutorial whose portal opens on the Library. Replaying the tutorial from the main menu sends you back to the menu instead.</li>
+                </ul>
+
+                <h4 id="ui-rework">UI rework</h4>
+                <div class="ui-gallery">
+                    <div class="ui-item wide">
+                        <img src="media/hellbent/hb-character.jpg" alt="The character screen with the gauntlet, its gem sockets, a gem card and the gem pouch" loading="lazy">
+                        <p>The character screen</p>
+                        <span>Gems socket into the gauntlet's fingers, with a card for the hovered gem and the pouch beside it.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-chest.jpg" alt="A treasure chest offering a choice between a fire and a wind gauntlet" loading="lazy">
+                        <p>Gauntlet choice</p>
+                        <span>Hovering a gauntlet previews the reaction it would make with your other hand.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="media/hellbent/hb-peddler.jpg" alt="The Peddler's shop with four items for sale" loading="lazy">
+                        <p>The Peddler</p>
+                        <span>The same hell look across shops, chests, shrines and reward boards.</span>
+                    </div>
+                    <div class="ui-item wide">
+                        <img src="media/hellbent/hb-main-menu.jpg" alt="The Hellbent main menu with layered key art of the knight and demons" loading="lazy">
+                        <p>The main menu</p>
+                        <span>Layered key art with a run summary from the Library and a ticker of story lines.</span>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>A gauntlet rail:</strong> both gauntlets sit side by side with their sockets and skill at a glance, the gem pouch next to them, and a swap bar that compares an incoming gauntlet with the one it would replace.</li>
+                    <li><strong>Built in the editor, not at runtime:</strong> the new character screen used to be assembled by code each time the game ran, so nobody could see or move it in Unity. I wrote an editor tool that bakes it into the prefab once; the code now finds the baked pieces by name and only builds them itself as a fallback.</li>
+                    <li><strong>Size settings:</strong> small, medium and large options for enemy status icons, enemy health bars, and subtitles and dialogue, each on its own row.</li>
+                    <li><strong>Pause menu and confirm screens:</strong> rebuilt in the game's hell look, with the run's progress at a glance.</li>
+                    <li><strong>Korean:</strong> a fifth language, with a pixel font of its own, and sharper Chinese and Japanese text in the world.</li>
+                </ul>
+
+                <h4 id="achievements">Steam achievements</h4>
+                <p>Nine new achievements for the update, sixteen in all, each with a pixel-art icon and a greyed-out locked version. They reward learning the new systems: setting off a reaction with a Twin Strike, landing a parry, killing from 20 m with an arrow, seeing all seven reactions across runs.</p>
+                <img src="media/hellbent/hb-achievements.png" alt="Sixteen pixel-art achievement icons in gold frames: gems, a gauntlet, a shield, fists meeting, five elemental orbs, a clock, an arrow, a book, a locket and skulls" class="pixel" style="width: 100%; max-width: 900px; margin: 1rem 0 2rem;" loading="lazy">
+
+                <h4 id="behind">Behind the scenes</h4>
+                <ul>
+                    <li><strong>One number for all damage:</strong> every blow the player deals (punches, skills, arrows, Guard bursts, and the reactions built from them) goes through one function, so when the game felt too easy, a 15% damage reduction was a single constant instead of a hunt through a dozen scripts.</li>
+                    <li><strong>A bug from baking the UI:</strong> after the character screen was baked, the gem pouch's slots lost their script and the gem card drew a red square. The slot's class lived inside another script's file, and Unity can only save a component into a prefab when its class has a file of its own. Moving it fixed both, and the warnings in the console with it.</li>
+                    <li><strong>Prefab overrides:</strong> edits made inside one prefab weren't reaching the main menu, which uses a different canvas. Applying them to the shared settings-menu prefab put them in every scene at once.</li>
+                </ul>
+
+                <h3 id="november">November: bosses, tutorial and sound</h3>
+                <span class="update-badge">November 2026</span>
+                <p>The weeks before the Two Hands Update went into finishing the game around the combat.</p>
+                <ul>
+                    <li><strong>A final boss:</strong> a last fight with its own cutscenes, dialogue and story, which I won't spoil here.</li>
+                    <li><strong>Boss intros:</strong> an intro cutscene for the first boss, and reworked boss effects.</li>
+                    <li><strong>A new tutorial:</strong> a rebuilt opening level for first-time players.</li>
+                    <li><strong>Sound:</strong> an audio pass in FMOD.</li>
+                    <li><strong>Steam:</strong> Steamworks integration and the first achievements.</li>
+                    <li><strong>Presentation:</strong> a loading screen, motion effects for the player (roll streaks, sprint lines, charge pulses), and the low-res game image scaled to fit any aspect ratio.</li>
+                    <li><strong>Balance and fixes:</strong> rewards and difficulty rebalanced across levels, XP for every enemy, chests and shrines highlighted after a clear, and roll invincibility frames that could be bypassed.</li>
+                </ul>
+
+                <h3 id="october">October: mana, gems and game feel</h3>
+                <span class="update-badge">October 2026</span>
+                <p>This update turned Hellbent's moment-to-moment loop into something deeper and better-feeling: a mana economy, a crafting path for gems, a passive gem that gives every elemental gauntlet its own fighting style, and a pass of polish across combat, menus and the first few seconds of every level.</p>
+
+                <h4 id="mana">Mana system and HUD</h4>
+                <p>Skills used to draw from the stamina pool. I added a dedicated mana resource so skill use has its own budget and the stamina bar stays about melee and dodging.</p>
+                <div class="ui-gallery">
+                    <div class="ui-item wide">
+                        <img src="hellbent-hud-mana.jpg" alt="Hellbent HUD showing the blue mana bar under the health bar" loading="lazy">
+                        <p>Health, mana and stamina in the combat HUD</p>
+                        <span>The mana bar is laid over the blue strip already baked into the HUD frame art, in the same colour, so it reads as part of the original design.</span>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>Cost model:</strong> every skill costs the same 20 mana, because the gauntlet's element is what differentiates a skill. Unlike stamina, a cast needs the full cost.</li>
+                    <li><strong>Regeneration:</strong> my first value (5 per second) let players spam skills, so after playtesting I dropped it to 2 per second, roughly one cast every ten seconds, which leaves room for the regeneration gem to matter.</li>
+                    <li><strong>Persistence:</strong> current mana travels with the player between levels and is stored in the checkpoint save.</li>
+                    <li><strong>Three new gems:</strong> Arcane (more maximum mana), Wellspring (faster regeneration) and Siphon (mana back on every kill), plugged into the same modifier pipeline as the other stat gems.</li>
+                </ul>
+
+                <h4 id="gem-tiers">Gem tiers, merging and shrines</h4>
+                <p>Every gem has a quality tier, and players can craft their way up. This gives the reward menu a second decision: take a new gem, or merge toward a stronger one.</p>
+                <div class="ui-gallery">
+                    <div class="ui-item wide">
+                        <img src="hellbent-gem-tiers.jpg" alt="Three reward gems at tiers two, three and four, each with a different coloured aura" loading="lazy">
+                        <p>Tier 2, 3 and 4 gems in the reward menu</p>
+                        <span>Each quality (Rough, Polished, Flawless, Radiant, Perfect) has its own colour, a roman-numeral badge and an animated aura that gets richer with the tier.</span>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>Scaling:</strong> a stat gem's modifiers are multiplied by its tier; skill gems deal +50% damage per tier above one.</li>
+                    <li><strong>Drag-to-merge:</strong> dropping a gem onto the same gem at the same tier merges them into the next tier. Anything else is refused with feedback instead of silently replacing or eating a gem.</li>
+                    <li><strong>Readable swaps:</strong> when two gems trade places they fly across on arcs and land with a pulse, because players couldn't tell at a glance whether a swap had happened.</li>
+                    <li><strong>Shrines:</strong> a one-time upgrade screen that raises one equipped gem by a tier. Used shrines are remembered by the save system.</li>
+                </ul>
+
+                <h4 id="gem-arrivals">Gem arrivals</h4>
+                <p>Reward gems used to simply drop onto the board. To match the game's name and look, they are summoned one at a time in a burst of hellfire.</p>
+                <div class="ui-gallery">
+                    <div class="ui-item">
+                        <img src="hellbent-hell-spawn.jpg" alt="Three summoning circles with rings of fire on the reward menu" loading="lazy">
+                        <p>Summoning circles</p>
+                        <span>A rune circle flickers up under a ring of fire that flares, hangs, then pulls back on itself dragging embers inward.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="hellbent-gem-placement.jpg" alt="Reward gems resting beside the gauntlet, clear of the interface" loading="lazy">
+                        <p>Safe placement</p>
+                        <span>Gems land in the open space either side of the gauntlet, never on top of the banner, buttons or the gauntlet art.</span>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>Built to be cheap:</strong> everything is UI images and tweens on unscaled time (the menu is paused), with the effect textures generated in code.</li>
+                    <li><strong>Placement:</strong> the spawn check measures the visible art of the gauntlet, banner, buttons and description box, adds the gem's own size plus padding, and prefers spots that don't overlap other gems.</li>
+                    <li><strong>A bug hunt:</strong> an extra animation played on the first gem because the level-up button opened the menu twice in one frame. The menu now ignores a second open in the same frame.</li>
+                </ul>
+
+                <h4 id="combat-feel">Combat feel and level-ups</h4>
+                <div class="ui-gallery">
+                    <div class="ui-item wide">
+                        <img src="hellbent-level-up.jpg" alt="Close-up of the HUD with the redesigned level-up indicator" loading="lazy">
+                        <p>Redesigned level-up indicator</p>
+                        <span>A pixel-font level number and a level-up callout that appears while a reward is waiting.</span>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>Hit-stop and flash:</strong> a brief freeze on the enemy (about 0.05 s on light hits, 0.1 s on heavy, 0.12 s on kills) and a short white flash, applied per enemy so overlapping hits don't fight each other.</li>
+                    <li><strong>Camera and rumble:</strong> a small camera knock in the direction of the hit, matched controller rumble, and a slow-motion beat on the last kill of a fight.</li>
+                    <li><strong>Iteration:</strong> my first take was a full-screen impact frame. It read more like a flashbang than a hit, so I cut it back, tried it on one skill, then removed it and kept the subtler layers.</li>
+                    <li><strong>A stuck-attack bug:</strong> if an attack animation was cut off, the player stayed locked in "attacking" forever. A failsafe now notices the animator is back on locomotion and ends the attack.</li>
+                </ul>
+
+                <h4 id="attunement">The Attunement gem</h4>
+                <p>A passive skill gem that empowers the basic and heavy attacks of whichever gauntlet it is socketed into, and only that gauntlet's fist.</p>
+                <div class="ui-gallery">
+                    <div class="ui-item">
+                        <img src="hellbent-chain-lightning.jpg" alt="Chain lightning jumping between two enemies" loading="lazy">
+                        <p>Lightning gauntlet</p>
+                        <span>A heavy hit arcs to the nearest enemies, drawn as a jagged bolt with a flash on each target.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="hellbent-frost.jpg" alt="An enemy frozen solid in an icy silhouette" loading="lazy">
+                        <p>Ice gauntlet</p>
+                        <span>Ten frost stacks freeze an enemy solid; stacks slow it on the way there.</span>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>Per-fist resolution:</strong> each punch resolves its own gauntlet and element, so a fire gauntlet on one hand and a lightning gauntlet on the other each keep their own behaviour. This became the foundation of the Two Hands Update.</li>
+                    <li><strong>A hidden bug:</strong> no enemy prefab actually carried the component that applies burn, chill and jolt, so existing skills had been silently doing nothing. Enemies now add it automatically.</li>
+                </ul>
+
+                <h4 id="main-menu">Main menu</h4>
+                <div class="ui-gallery">
+                    <div class="ui-item">
+                        <img src="hellbent-menu.jpg" alt="The earlier Hellbent main menu with the knight's eyes glowing red" loading="lazy">
+                        <p>Breathing red eyes</p>
+                        <span>Two slits in the knight's helm glow and fade on offset breathing cycles.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="hellbent-menu-fade.jpg" alt="The main menu partway through the fade to black" loading="lazy">
+                        <p>Fade to black</p>
+                        <span>New Game and Continue fade the menu out and block input before the level loads, so a level can't be loaded twice.</span>
+                    </div>
+                </div>
+
+                <h4 id="spawn-intro">Spawn intro and camera</h4>
+                <div class="ui-gallery">
+                    <div class="ui-item">
+                        <img src="hellbent-intro-reveal.jpg" alt="The knight being revealed from the head down by the teleport effect" loading="lazy">
+                        <p>Face the player</p>
+                        <span>The camera starts in front of the knight while the teleport effect reveals him from the head down.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="hellbent-intro-orbit.jpg" alt="The camera sweeping around the player toward the normal view" loading="lazy">
+                        <p>Orbit</p>
+                        <span>Then the camera sweeps around and settles into the normal over-the-shoulder view.</span>
+                    </div>
+                </div>
+                <ul>
+                    <li><strong>A regression I caught:</strong> my first camera fix followed the player's root, which dropped the view a metre lower. I measured the old and new framing, found the camera follows a head-height target, and made the spawn code use it.</li>
+                </ul>
+
+                <h3 id="ui-evolution">Where the UI started</h3>
+                <p>The earliest interfaces were functional blockouts. These are the first passes that turned them into Hellbent's own look, along with the systems behind them.</p>
+                <div class="ui-gallery">
+                    <div class="ui-item">
+                        <img src="before1.jpg" alt="Early settings menu prototype" loading="lazy">
+                        <p>Settings menu, prototype</p>
+                        <span>An early layout focused on basic functionality.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="image2.png" alt="The refined settings menu" loading="lazy">
+                        <p>Settings menu, refined</p>
+                        <span>Custom sliders, parchment and clear typography.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="before2.jpg" alt="Early gauntlet menu prototype" loading="lazy">
+                        <p>Equipment menu, prototype</p>
+                        <span>The first wireframe in grey-box panels.</span>
+                    </div>
+                    <div class="ui-item">
+                        <img src="image1.png" alt="The refined gauntlet menu" loading="lazy">
+                        <p>Equipment menu, refined</p>
+                        <span>Gems slotted directly onto the gauntlet model.</span>
+                    </div>
+                </div>
+                <div class="video-gallery">
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/NLisxtPjLh0" title="Hint animations" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <p>Hint animations</p>
+                        <span>Contextual hints that guide the player without interrupting play.</span>
+                    </div>
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/pJl93MFPJLc" title="HUD fading" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <p>HUD fading</p>
+                        <span>The combat HUD fades out during safe exploration for a cleaner view.</span>
+                    </div>
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/v3QY4Hph9YU" title="Localization" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <p>Localization</p>
+                        <span>The UI adapting to other languages, including Asian character sets, without breaking its layout.</span>
+                    </div>
+                    <div class="video-item">
+                        <iframe src="https://www.youtube.com/embed/_MgPmrFtrSk" title="Rebinding controls" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        <p>Rebinding</p>
+                        <span>Every action can be rebound, for keyboard and mouse and for controllers.</span>
+                    </div>
+                </div>
+
+                <h3 id="next-steps">What's next</h3>
+                <p>Hellbent is in active development, and every system on this page is still being tuned through playtesting. Patch notes for each update go up on the Steam page.</p>
+
+                <div class="detail-cta">
+                    <a href="https://store.steampowered.com/app/4694770/HELLBENT/" target="_blank" rel="noopener" class="btn"><i class="fa-brands fa-steam"></i> Hellbent on Steam</a>
                 </div>
             </div>
+        </section>
+    </div>
 
-            <div class="ui-gallery">
-                <div class="ui-item">
-                    <img src="before2.jpg" alt="Early Gauntlet Menu Prototype">
-                    <p>Equipment Menu (Prototype)</p>
-                    <span>Initial wireframe utilizing standard gray-box panels.</span>
-                </div>
-                <div class="ui-item">
-                    <img src="image1.png" alt="Final Gauntlet Menu">
-                    <p>Equipment Menu (Refined)</p>
-                    <span>Fully integrated visual equipment system featuring modular gem slotting directly on the gauntlet model.</span>
-                </div>
-            </div>
-
-            <h3 id="dynamic-interface">Dynamic Interface & Player Feedback</h3>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Beyond static layouts, I programmed dynamic UI behaviors to enhance immersion and provide clear, unobtrusive player feedback.</p>
-
-            <div class="video-gallery">
-                <div class="video-item">
-                    <iframe src="https://www.youtube.com/embed/NLisxtPjLh0" title="Hints Animations" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <p>Interactive Hint Animations</p>
-                    <span>Contextual UI animations designed to guide the player without interrupting the flow of gameplay.</span>
-                </div>
-                <div class="video-item">
-                    <iframe src="https://www.youtube.com/embed/pJl93MFPJLc" title="Dynamic HUD Fading" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <p>Dynamic HUD Fading</p>
-                    <span>Programmed the combat HUD to dynamically disappear during safe exploration to maintain a clean, cinematic view.</span>
-                </div>
-            </div>
-
-            <h3 id="advanced-ui">Advanced UI Systems: Localization & Keybinds</h3>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Building scalable architecture is just as important as visual design. Below is a look at the robust systems I engineered for international localization and dynamic input mapping.</p>
-
-            <div class="video-gallery">
-                <div class="video-item">
-                    <iframe src="https://www.youtube.com/embed/v3QY4Hph9YU" title="International Localization System" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <p>Seamless Localization</p>
-                    <span>Demonstrating the UI dynamically adapting to different languages (including Asian character sets) without breaking the layout constraints.</span>
-                </div>
-                <div class="video-item">
-                    <iframe src="https://www.youtube.com/embed/_MgPmrFtrSk" title="Keybinds & Input Mapping" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
-                    <p>Dynamic Input Mapping</p>
-                    <span>A robust control mapping system that allows players to seamlessly rebind actions for both keyboard/mouse and supported controllers.</span>
-                </div>
-            </div>
-
-            <h3 id="latest-updates">Latest Updates</h3>
-            <span class="update-badge">October 2026</span>
-            <p style="color: var(--text-muted); margin-bottom: 1rem;">The past few weeks have been about turning Hellbent's moment-to-moment loop into something deeper and better-feeling: a mana economy, a crafting path for gems, a new passive gem that gives every elemental gauntlet its own fighting style, and a pass of polish across combat, menus and the first few seconds of every level. Here is what changed and how it works.</p>
-
-            <h4 id="mana">Mana System &amp; HUD</h4>
-            <p style="color: var(--text-muted); margin-bottom: 1rem;">Skills used to draw from the stamina pool. I added a dedicated mana resource so skill use has its own budget and the stamina bar stays about melee and dodging.</p>
-            <div class="ui-gallery">
-                <div class="ui-item wide">
-                    <img src="hellbent-hud-mana.jpg" alt="Hellbent HUD showing the new blue mana bar under the health bar" loading="lazy">
-                    <p>Health, mana and stamina in the combat HUD</p>
-                    <span>The mana bar is laid over the blue strip already baked into the HUD frame art, using the same colour, so it reads as part of the original design.</span>
-                </div>
-            </div>
-            <ul>
-                <li><strong>Cost model:</strong> every skill (Q/E) costs the same 20 mana, because the gauntlet's element is what differentiates a skill. Unlike stamina, a cast needs the full cost, so a partly-filled pool can't cast.</li>
-                <li><strong>Regeneration:</strong> a steady rate with no delay. My first value (5/s) let players spam skills, so after playtesting I dropped it to 2/s, roughly one cast every ten seconds, which leaves room for the regeneration gem to matter.</li>
-                <li><strong>Persistence:</strong> current mana travels with the player between levels and is stored in the checkpoint save.</li>
-                <li><strong>Three new gems:</strong> <em>Arcane</em> (more maximum mana), <em>Wellspring</em> (faster regeneration) and <em>Siphon</em> (mana back on every kill). They plug into the same modifier pipeline as the existing stat gems and are wired into the Backpack prefab, so they carry across levels.</li>
-            </ul>
-
-            <h4 id="gem-tiers">Gem Quality Tiers, Merging &amp; Shrines</h4>
-            <p style="color: var(--text-muted); margin-bottom: 1rem;">Every gem now has a quality tier, and players can craft their way up. This gives the reward menu a second decision: take a new gem, or merge toward a stronger one.</p>
-            <div class="ui-gallery">
-                <div class="ui-item wide">
-                    <img src="hellbent-gem-tiers.jpg" alt="Three reward gems at tiers two, three and four, each with a different coloured aura" loading="lazy">
-                    <p>Tier 2, 3 and 4 gems in the reward menu</p>
-                    <span>Each quality (Rough, Polished, Flawless, Radiant, Perfect) has its own colour, a roman-numeral badge and an animated aura that gets richer the higher the tier.</span>
-                </div>
-            </div>
-            <ul>
-                <li><strong>Scaling:</strong> a stat gem's modifiers are multiplied by its tier; skill gems have nothing to multiply, so they deal +50% skill damage per tier above one.</li>
-                <li><strong>Drag-to-merge:</strong> dropping a gem onto the same gem at the same tier merges them into the next tier, both in the reward menu and in the inventory. Anything else (different gem, different tier) is refused with feedback instead of silently replacing or &ldquo;eating&rdquo; a gem.</li>
-                <li><strong>Readable swaps:</strong> when two different gems trade places they fly across on arcs and land with a pulse, because players couldn't tell at a glance whether a swap had happened.</li>
-                <li><strong>Shrines:</strong> an interactable shrine opens an upgrade screen where the player picks one equipped gem to raise by a tier. Each shrine can be used once, and used shrines are remembered by the save system.</li>
-                <li><strong>Localization:</strong> tier names and labels live under their own string keys in the Gem table, so they never collide with a gem's own title or description, and they are translated for all four supported languages.</li>
-            </ul>
-
-            <h4 id="gem-arrivals">&ldquo;Hellbent&rdquo; Gem Arrivals</h4>
-            <p style="color: var(--text-muted); margin-bottom: 1rem;">Reward gems used to simply drop onto the board. To match the game's name and look, they are now summoned one at a time in a burst of hellfire.</p>
-            <div class="ui-gallery">
-                <div class="ui-item">
-                    <img src="hellbent-hell-spawn.jpg" alt="Three summoning circles with rings of fire on the reward menu" loading="lazy">
-                    <p>Summoning circles</p>
-                    <span>A rune circle flickers up under a ring of fire that flares outward, hangs, then pulls back on itself dragging embers inward.</span>
-                </div>
-                <div class="ui-item">
-                    <img src="hellbent-gem-placement.jpg" alt="Reward gems resting beside the gauntlet, clear of the interface" loading="lazy">
-                    <p>Safe placement</p>
-                    <span>Gems land in the open space either side of the gauntlet, never on top of the banner, buttons or the gauntlet art.</span>
-                </div>
-            </div>
-            <ul>
-                <li><strong>Sequence:</strong> as the ring collapses the gem is born in a flash with a small board shake, then the next gem begins 0.65 seconds later. Still three gems per reward.</li>
-                <li><strong>Built to be cheap:</strong> everything is UI images and DOTween running on unscaled time (the menu is paused), with the effect textures generated procedurally rather than hand-painted.</li>
-                <li><strong>Placement logic:</strong> the old spawn check only tested a gem's centre against small boxes. It now measures the visible art of the gauntlet, banner, buttons and description box, adds the gem's own size plus padding, and prefers positions that don't overlap other gems.</li>
-                <li><strong>Bug hunt:</strong> an extra animation played on the first gem. The level-up button was opening the menu twice in one frame (a UnityEvent and a direct call), leaving an effect playing over a gem that had already been replaced. The menu now ignores a second open in the same frame, and a new sequence cancels any one still running.</li>
-            </ul>
-
-            <h4 id="combat-feel">Combat Feel &amp; Level-Up Polish</h4>
-            <p style="color: var(--text-muted); margin-bottom: 1rem;">Hits needed to feel better. I built a small feedback layer that every melee hit and skill goes through, then tuned it by playing it.</p>
-            <div class="ui-gallery">
-                <div class="ui-item wide">
-                    <img src="hellbent-level-up.jpg" alt="Close-up of the HUD with the redesigned level-up indicator and pixel-font level number" loading="lazy">
-                    <p>Redesigned level-up indicator</p>
-                    <span>A pixel-font level number and a &ldquo;LEVEL UP!&rdquo; callout that appears while a reward is waiting; the small leftover square was removed. The mana bar is partly drained here.</span>
-                </div>
-            </div>
-            <ul>
-                <li><strong>Hit-stop &amp; flash:</strong> a brief freeze on the enemy (about 0.05s on light hits, 0.1s on heavy, 0.12s on kills) and a short white flash, applied per enemy so overlapping hits don't fight each other.</li>
-                <li><strong>Camera &amp; rumble:</strong> a small camera knock in the direction of the hit that settles in about a fifth of a second, matched controller rumble, and a slow-motion beat on the last kill of a fight.</li>
-                <li><strong>Iteration:</strong> my first take was a full-screen impact frame. It read more like a flashbang than a hit, so I cut it back, tried it only on one skill, then removed it and kept the subtler layers above.</li>
-                <li><strong>Charged heavy attacks:</strong> holding the heavy attack pulses an element-coloured glow on the striking fist that builds with the charge and bursts on release.</li>
-                <li><strong>XP bar:</strong> an animated wave runs through the fill so progress feels alive.</li>
-                <li><strong>Stuck-attack bug:</strong> if an attack animation was cut off (for example by landing mid-air attack), the player stayed locked in &ldquo;Attacking&rdquo; forever. I added a failsafe that notices the animator is back on locomotion and ends the attack.</li>
-            </ul>
-
-            <h4 id="attunement">The Attunement Gem: Elemental Fighting Styles</h4>
-            <p style="color: var(--text-muted); margin-bottom: 1rem;">The Projectile gem already changes with the gauntlet's element. Attunement is a new <strong>passive</strong> skill gem that does the same for melee: it empowers the basic and heavy attacks of whichever gauntlet it is socketed into, and only that gauntlet's fist.</p>
-            <div class="ui-gallery">
-                <div class="ui-item">
-                    <img src="hellbent-chain-lightning.jpg" alt="Chain lightning jumping between two enemies" loading="lazy">
-                    <p>Lightning gauntlet</p>
-                    <span>A heavy hit arcs to the nearest enemies, drawn as a jagged bolt with a flash on each target.</span>
-                </div>
-                <div class="ui-item">
-                    <img src="hellbent-frost.jpg" alt="An enemy frozen solid in an icy silhouette" loading="lazy">
-                    <p>Ice gauntlet</p>
-                    <span>Ten frost stacks freeze an enemy solid; stacks slow it on the way there.</span>
-                </div>
-            </div>
-            <img src="hellbent-attunement-gem.png" alt="The Projectile gem icon next to the violet Attunement gem icon" class="gem-icons" loading="lazy">
-            <table class="tuning-table">
-                <thead><tr><th>Gauntlet</th><th>What Attunement does</th></tr></thead>
-                <tbody>
-                    <tr><td>Fire</td><td>Basic attacks set the enemy alight: burn damage for 4 seconds that refreshes instead of stacking, without flinching the enemy.</td></tr>
-                    <tr><td>Lightning</td><td>Basic attacks chain to 2 nearby enemies (6m, 40% damage). Heavy attacks chain to 3 enemies (9m, 60% damage).</td></tr>
-                    <tr><td>Ice</td><td>Basic hits add 1 frost stack and heavy hits add 2, each stack slowing the enemy. At 10 stacks it freezes, then is briefly immune to freezing. Bosses freeze for a shorter time.</td></tr>
-                    <tr><td>Earth</td><td>Basic attacks resist interruption (40% poise damage taken). Heavy attacks take 1.5&times; longer to charge and are easier to break (160% poise damage taken).</td></tr>
-                    <tr><td>Wind</td><td>Heavy attacks charge twice as fast, wind up 25% faster and scale up to +100% damage the longer they are held (instead of +50%).</td></tr>
-                </tbody>
-            </table>
-            <ul>
-                <li><strong>Per-fist resolution:</strong> each punch resolves its own gauntlet and element, so a Fire gauntlet on one hand and a Lightning gauntlet on the other each keep their own behaviour.</li>
-                <li><strong>Tier scaling:</strong> the gem's tier lengthens freezes and strengthens burn and chain damage using the same curve as skill damage.</li>
-                <li><strong>Found a hidden bug:</strong> while building the status effects I discovered no enemy prefab actually carried the component that applies burn, chill and jolt, so existing skills had been silently doing nothing. Enemies now add it automatically, and damage-over-time ticks no longer interrupt their attacks.</li>
-                <li><strong>Content plumbing:</strong> the gem is data-driven (a passive flag on the skill gem asset), skipped by the cast and cooldown UI, restorable between levels through the Backpack, drops from the reward pool and chamber skill rewards, and is localized in four languages. Its icon is a recoloured version of the Projectile gem so the two read as one family.</li>
-            </ul>
-
-            <h4 id="main-menu">Main Menu: Glowing Eyes &amp; Transition</h4>
-            <div class="ui-gallery">
-                <div class="ui-item">
-                    <img src="hellbent-menu.jpg" alt="The Hellbent main menu with the knight's eyes glowing red" loading="lazy">
-                    <p>Breathing red eyes</p>
-                    <span>Two slits in the knight's helm glow and fade on offset breathing cycles.</span>
-                </div>
-                <div class="ui-item">
-                    <img src="hellbent-menu-fade.jpg" alt="The main menu partway through the fade to black" loading="lazy">
-                    <p>Fade to black</p>
-                    <span>New Game and Continue fade the menu out before the level loads.</span>
-                </div>
-                <div class="ui-item">
-                    <img src="hellbent-eyes-closeup.jpg" alt="Close-up of the glowing eye slits in the knight's helmet" loading="lazy">
-                    <p>Close-up</p>
-                    <span>A bright core plus a soft additive halo, sized and rotated to match each slit in the artwork.</span>
-                </div>
-            </div>
-            <ul>
-                <li><strong>Eyes:</strong> each eye is a core glow with a larger additive halo that swells slightly as it brightens. The two eyes start half a second apart so they never breathe in lockstep.</li>
-                <li><strong>Transition:</strong> pressing New Game or Continue blocks further input, fades a black overlay in over about 0.9 seconds, and only then starts the run or restores the checkpoint, so players can't double-fire a level load.</li>
-            </ul>
-
-            <h4 id="spawn-intro">Spawn Intro &amp; Camera Fixes</h4>
-            <div class="ui-gallery">
-                <div class="ui-item">
-                    <img src="hellbent-intro-reveal.jpg" alt="The knight being revealed from the head down by the teleport effect, seen from the front" loading="lazy">
-                    <p>1. Face the player</p>
-                    <span>The camera starts in front of the character while the teleport effect reveals them from the head down.</span>
-                </div>
-                <div class="ui-item">
-                    <img src="hellbent-intro-orbit.jpg" alt="The camera sweeping around the player toward the normal view" loading="lazy">
-                    <p>2. Orbit</p>
-                    <span>After the effect the camera sweeps around the player and settles into the normal over-the-shoulder view.</span>
-                </div>
-            </div>
-            <ul>
-                <li><strong>Camera pop at level start:</strong> the camera used to spend a frame or two looking at the previous position before snapping onto the player. The spawn effect now frames the player on the very first frame and re-snaps after the level has placed them.</li>
-                <li><strong>A regression I caught:</strong> my first fix forced the camera to follow the player's root, which dropped the view a meter lower than before. I measured the old and new framing, found the camera follows a <code>CameraTarget</code> child at head height, and made the spawn code use it.</li>
-                <li><strong>Intro timing:</strong> about 1.7s for the reveal and a 1.4s eased orbit, with movement and combat locked until it finishes. The whole intro can be switched off, and its tilt and duration are exposed in the inspector.</li>
-            </ul>
-
-            <h3 id="next-steps">Ongoing Development &amp; Next Steps</h3>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Hellbent is an active, ongoing project, and the systems above are still being tuned through playtesting. Next up is broader accessibility support (including options for the new combat feedback and screen effects), more Attunement behaviours and shrine variants, and further polish on menu interactions with advanced tweening transitions so the interface feels as fluid and responsive as the combat itself.</p>
-
-            <div style="margin-top: 4rem; text-align: center;">
-                <a href="https://store.steampowered.com/app/4694770/HELLBENT/" target="_blank" class="btn primary-btn"><i class="fa-brands fa-steam"></i> View on Steam</a>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contact">
+    <footer>
         <div class="social-links">
-            <a href="https://github.com/benho612" target="_blank"><i class="fa-brands fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/ben-ho-4857002bb/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="mailto:hobenson57@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+            <a href="https://github.com/benho612" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/ben-ho-4857002bb/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="mailto:hobenson57@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
         </div>
-        <p class="copyright">&copy; 2026 Ben Ho. Built with passion.</p>
+        <p class="copyright">&copy; 2026 Ben Ho</p>
     </footer>
 
-    <script>
-        // Floating contents list: arrow expands/shrinks it, the current topic is highlighted as you scroll.
-        (function () {
-            var box = document.getElementById('contents');
-            var toggle = document.getElementById('toc-toggle');
-            var links = Array.prototype.slice.call(box.querySelectorAll('a[href^="#"]'));
-            var WIDE = 1500; // below this the box would sit on top of the page text, so it starts folded
-
-            function setOpen(open, remember) {
-                box.classList.toggle('collapsed', !open);
-                toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-                toggle.setAttribute('aria-label', open ? 'Hide the contents list' : 'Show the contents list');
-                toggle.querySelector('i').className = 'fa-solid fa-chevron-left';
-                if (remember) { try { localStorage.setItem('hellbentTocOpen', open ? '1' : '0'); } catch (e) {} }
-            }
-
-            var saved = null;
-            try { saved = localStorage.getItem('hellbentTocOpen'); } catch (e) {}
-            setOpen(saved === null ? window.innerWidth >= WIDE : saved === '1', false);
-
-            toggle.addEventListener('click', function () {
-                setOpen(box.classList.contains('collapsed'), true);
-            });
-
-            // On narrower screens the box overlaps the text, so fold it away after jumping somewhere.
-            links.forEach(function (a) {
-                a.addEventListener('click', function () {
-                    if (window.innerWidth < WIDE) setOpen(false, false);
-                });
-            });
-
-            // Highlight the topic currently on screen.
-            var targets = links.map(function (a) { return document.getElementById(a.getAttribute('href').slice(1)); });
-            function spy() {
-                var current = 0;
-                for (var i = 0; i < targets.length; i++) {
-                    if (targets[i] && targets[i].getBoundingClientRect().top <= 140) current = i;
-                }
-                // Near the bottom the last heading can't reach the top of the screen, so count it as reached.
-                if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = targets.length - 1;
-                links.forEach(function (a, i) { a.classList.toggle('active', i === current); });
-            }
-            window.addEventListener('scroll', spy, { passive: true });
-            window.addEventListener('resize', spy);
-            spy();
-        })();
-    </script>
-
+    <script src="script.js"></script>
 </body>
 </html>

@@ -3,67 +3,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ben Ho | Game Developer</title>
+    <title>Ben Ho | Indie Game Developer</title>
+    <meta name="description" content="Ben Ho, indie game developer in Los Angeles. UC Santa Cruz class of 2026. Making Hellbent, an action roguelike on Steam.">
+    <script>
+        // Before the first paint: hide titles that cut in, and play the opening once per visit.
+        document.documentElement.classList.add('js');
+        try {
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches && sessionStorage.getItem('intro') !== '1') {
+                document.documentElement.classList.add('intro');
+                sessionStorage.setItem('intro', '1');
+            }
+        } catch (e) {}
+    </script>
     <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
+    <div class="tide" aria-hidden="true"></div>
+    <div class="wipe b" aria-hidden="true"></div>
+    <div class="wipe a" aria-hidden="true"></div>
 
-    <header>
-        <nav class="navbar">
-            <a href="#" class="logo"><span>[</span>Ben Ho<span>]</span></a>
-            <ul class="nav-links">
-                <li><a href="#bio">Bio</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="burger">
-                <i class="fa-solid fa-bars"></i>
-            </div>
-        </nav>
-    </header>
+    <nav class="cmd" aria-label="Main">
+        <a href="#top" class="cmd-logo">Ben Ho</a>
+        <ul>
+            <li style="--i:0"><a href="#profile">Profile</a></li>
+            <li style="--i:1"><a href="#projects">Projects</a></li>
+            <li style="--i:2"><a href="hellbent.html">Hellbent</a></li>
+            <li style="--i:3"><a href="#skills">Skills</a></li>
+            <li style="--i:4"><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-    <section id="hero" class="hero-section">
-        <div class="hero-content">
-            <p class="hero-kicker">PLAYER 1 READY</p>
-            <h1>Hi, I'm <span class="highlight">Ben Ho</span></h1>
-            <p>Game Developer specializing in Unity and UI/UX, studying at the University of California, Santa Cruz.</p>
-            <div class="hero-stats">
-                <span><b>CLASS</b> Game Developer</span>
-                <span><b>BASE</b> Los Angeles</span>
-                <span><b>GUILD</b> UC Santa Cruz</span>
-                <span><b>ENGINES</b> Unity / Godot</span>
+    <main id="top">
+        <section class="hero" aria-labelledby="hero-name">
+            <p class="hero-ghost" aria-hidden="true">Ben Ho Ben Ho Ben Ho Ben Ho Ben Ho Ben Ho</p>
+            <div class="hero-copy">
+                <h1 class="hero-name" id="hero-name"><span>Ben</span><span>Ho</span></h1>
+                <p class="hero-role">Indie game developer</p>
+                <p class="hero-lede">I make games in Unity and Godot. I graduated from UC Santa Cruz in 2026, and I'm building <strong>Hellbent</strong>, an action roguelike on Steam.</p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn">See my games</a>
+                    <a href="#contact" class="btn ghost">Get in touch</a>
+                </div>
             </div>
-            <div class="hero-buttons">
-                <a href="#projects" class="btn primary-btn">&#9654; Start Game</a>
-                <a href="#contact" class="btn secondary-btn">Let's Talk</a>
+            <figure class="cut-in">
+                <img src="ben-graduation.jpg" alt="Ben Ho in a UC Santa Cruz graduation gown holding a diploma and flowers">
+                <figcaption>UCSC, class of 2026</figcaption>
+            </figure>
+        </section>
+
+        <div class="ticker" aria-hidden="true">
+            <div>
+                <span>Hellbent</span><span>Solais</span><span>Switch-Out</span><span>Unity</span><span>Godot</span><span>C#</span><span>Combat design</span><span>Game feel</span>
+                <span>Hellbent</span><span>Solais</span><span>Switch-Out</span><span>Unity</span><span>Godot</span><span>C#</span><span>Combat design</span><span>Game feel</span>
             </div>
         </div>
-    </section>
 
-    <section id="bio" class="bio-section">
-        <h2>Player Profile</h2>
-        <div class="bio-content">
-            <figure class="bio-portrait">
-                <img src="ben-graduation.jpg" alt="Ben Ho in a UC Santa Cruz graduation gown holding a diploma and flowers">
-                <figcaption>UCSC graduation</figcaption>
-            </figure>
-            <div class="bio-text">
-                <p>I'm Ben, a game developer based in Los Angeles who loves the part of games where design and code meet: the systems, the interfaces and the little rules that decide how a game feels to play. I work mostly in Unity and Godot, and I'm finishing my studies at the University of California, Santa Cruz in 2026, after Pasadena City College, where I made the Dean's Honor list for three semesters. Before that, I was in the robotics club at Arcadia High School.</p>
-                <p>On <strong>Solais</strong> I built the branching dialogue and the Morse code minigame. On <strong>Hellbent</strong> I make combat UI, boss fights and accessibility options such as font scaling, high-contrast modes and input remapping. For the 10-day jam game <strong>Switch-Out</strong> I designed a one-button switch between 2.5D and 2D and the puzzles built around it.</p>
-                <p>I grew up playing everything from MMORPGs and turn-based RPGs to MOBAs, shooters and rhythm games, and I try to bring what makes those feel good into my own work. I'm always looking for a team to build something with.</p>
+        <section id="profile" class="section">
+            <h2 class="section-title" data-reveal>Profile</h2>
+            <div class="profile-grid">
+                <div class="profile-text">
+                    <p>I'm Ben, an indie game developer based in Los Angeles. What I care about most is how a game feels in your hands: the combat, the systems underneath it, and the small rules that decide whether a hit lands. I work mostly in Unity and Godot. I graduated from the University of California, Santa Cruz in 2026, after Pasadena City College, where I made the Dean's Honor list for three semesters. Before that, I was in the robotics club at Arcadia High School.</p>
+                    <p>On <strong>Hellbent</strong> I program and design the combat and its systems: two-handed melee where each fist carries its own element, elemental reactions, the Guard and Swift gauntlets, the boss fights, and the Library, where progress carries over between runs. On <strong>Solais</strong> I built the branching dialogue and the Morse code minigame. For the 10-day jam game <strong>Switch-Out</strong> I designed a one-button switch between 2.5D and 2D and the puzzles built around it.</p>
+                    <p>I grew up playing everything from MMORPGs and turn-based RPGs to MOBAs, shooters and rhythm games, and I try to bring what makes those feel good into my own work. I'm always looking for people to build something with.</p>
+                </div>
+                <aside class="status" aria-label="At a glance">
+                    <h3>Status</h3>
+                    <dl>
+                        <div><dt>Class</dt><dd>Indie game developer</dd></div>
+                        <div><dt>Base</dt><dd>Los Angeles</dd></div>
+                        <div><dt>Alma mater</dt><dd>UC Santa Cruz, class of 2026</dd></div>
+                        <div><dt>Engines</dt><dd>Unity, Godot</dd></div>
+                        <div><dt>Now playing</dt><dd>Making Hellbent</dd></div>
+                    </dl>
+                </aside>
             </div>
-            <div class="bio-facts">
-                <div class="bio-fact">
+
+            <div class="facts">
+                <div>
                     <h3><i class="fa-solid fa-graduation-cap"></i> Education</h3>
                     <ul>
-                        <li>University of California, Santa Cruz (2024 - 2026)</li>
-                        <li>Pasadena City College (2021 - 2024)</li>
-                        <li>Arcadia High School (2018 - 2021)</li>
+                        <li>University of California, Santa Cruz (2024 to 2026, graduated)</li>
+                        <li>Pasadena City College (2021 to 2024)</li>
+                        <li>Arcadia High School (2018 to 2021)</li>
                     </ul>
                 </div>
-                <div class="bio-fact">
+                <div>
                     <h3><i class="fa-solid fa-language"></i> Languages</h3>
                     <ul>
                         <li>Cantonese (native)</li>
@@ -71,153 +96,151 @@
                         <li>Mandarin</li>
                     </ul>
                 </div>
-                <div class="bio-fact">
-                    <h3><i class="fa-solid fa-dice-d20"></i> Games I Play</h3>
+                <div>
+                    <h3><i class="fa-solid fa-dice-d20"></i> Games I play</h3>
                     <ul>
-                        <li>MMORPG: Final Fantasy 14, World of Warcraft</li>
+                        <li>MMORPG: Final Fantasy XIV, World of Warcraft</li>
                         <li>Turn-based: Octopath Traveler, Baldur's Gate 3, Honkai: Star Rail</li>
                         <li>Competitive: League of Legends, Overwatch, Rainbow Six Siege</li>
                         <li>Rhythm: osu!, Muse Dash, Cytus 2</li>
                     </ul>
                 </div>
             </div>
-        </div>
-        <h3 class="photo-title">Photo Album</h3>
-        <div class="photo-strip">
-            <figure>
-                <img src="ben-game-lab.jpg" alt="Ben Ho sitting in a game lab below a huge Smash Bros. poster" loading="lazy">
-                <figcaption>Game lab</figcaption>
-            </figure>
-            <figure>
-                <img src="ben-game-room.jpg" alt="Ben Ho in a game room full of consoles, controllers and game boxes" loading="lazy">
-                <figcaption>Game room</figcaption>
-            </figure>
-            <figure>
-                <img src="ben-hallway.jpg" alt="Ben Ho in a UC Santa Cruz hallway wearing a Final Fantasy XIV shirt" loading="lazy">
-                <figcaption>On campus</figcaption>
-            </figure>
-        </div>
-    </section>
 
-    <section id="projects" class="projects-section">
-        <h2>Stage Select</h2>
-        <div class="projects-grid">
-            <div class="project-card">
-                <a href="solais.html" style="text-decoration: none; color: inherit;">
-                    <div class="project-image" style="height: 200px;">
-                        <img src="Solais.png" alt="Solais Puzzle Adventure" style="width: 100%; height: 100%; object-fit: cover;">
+            <div class="album">
+                <figure>
+                    <img src="ben-game-lab.jpg" alt="Ben Ho sitting in a game lab below a huge Smash Bros. poster" loading="lazy">
+                    <figcaption>Game lab</figcaption>
+                </figure>
+                <figure>
+                    <img src="ben-game-room.jpg" alt="Ben Ho in a game room full of consoles, controllers and game boxes" loading="lazy">
+                    <figcaption>Game room</figcaption>
+                </figure>
+                <figure>
+                    <img src="ben-hallway.jpg" alt="Ben Ho in a UC Santa Cruz hallway wearing a Final Fantasy XIV shirt" loading="lazy">
+                    <figcaption>On campus</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <section id="projects" class="section">
+            <h2 class="section-title" data-reveal>Projects</h2>
+            <div class="stages">
+                <article class="stage">
+                    <div>
+                        <p class="stage-kind">Action roguelike, on Steam</p>
+                        <h3><a href="hellbent.html">Hellbent</a></h3>
+                        <p>A third-person action roguelike about a knight with no sword. I program and design its combat and systems: two-handed melee where each fist carries its own element, seven elemental reactions, Guard and Swift gauntlets, the Spirit Bow, the boss fights, and the Library hub where progress carries over between runs.</p>
+                        <div class="tags"><span>Unity 6</span><span>C#</span><span>FMOD</span><span>Steamworks</span></div>
+                        <div class="stage-links">
+                            <a href="hellbent.html"><i class="fa-solid fa-book-open"></i> Devlog</a>
+                            <a href="https://store.steampowered.com/app/4694770/HELLBENT/" target="_blank" rel="noopener"><i class="fa-brands fa-steam"></i> Steam</a>
+                        </div>
                     </div>
-                </a>
-                <div class="project-info">
-                    <h3><a href="solais.html" style="text-decoration: none; color: inherit;">Solais</a></h3>
-                    <p>Designed and developed a narrative-driven puzzle adventure for a one-month game jam. Implemented environmental interactions and dialogue systems.</p>
-                    <div class="tags">
-                        <span>Godot</span>
-                        <span>GDScript</span>
+                    <a class="stage-media" href="hellbent.html" aria-label="Hellbent devlog">
+                        <video data-loop autoplay muted loop playsinline preload="metadata" poster="media/hellbent/hb-twin-overload.jpg" aria-hidden="true">
+                            <source src="media/hellbent/hellbent-loop.mp4" type="video/mp4">
+                        </video>
+                    </a>
+                </article>
+
+                <article class="stage">
+                    <div>
+                        <p class="stage-kind">Narrative puzzle adventure, game jam</p>
+                        <h3><a href="solais.html">Solais</a></h3>
+                        <p>A narrative-driven puzzle adventure made in one month for a game jam. I built the environmental interactions, the branching dialogue system and the Morse code minigame.</p>
+                        <div class="tags"><span>Godot</span><span>GDScript</span></div>
+                        <div class="stage-links">
+                            <a href="solais.html"><i class="fa-solid fa-circle-info"></i> Details</a>
+                            <a href="https://cybersugarstudios.itch.io/solais" target="_blank" rel="noopener"><i class="fa-brands fa-itch-io"></i> Itch.io</a>
+                        </div>
                     </div>
-                    <div class="project-links">
-                        <a href="solais.html"><i class="fa-solid fa-circle-info"></i> More Details</a>
-                        <a href="https://cybersugarstudios.itch.io/solais" target="_blank"><i class="fa-brands fa-itch-io"></i> Itch.io</a>
+                    <a class="stage-media" href="solais.html" aria-label="Solais details">
+                        <img src="Solais.png" alt="" loading="lazy">
+                    </a>
+                </article>
+
+                <article class="stage">
+                    <div>
+                        <p class="stage-kind">Puzzle platformer, MDEV 26 game jam</p>
+                        <h3><a href="mdev26.html">Switch-Out</a></h3>
+                        <p>Made in 10 days: one key flips the level between 2.5D and 2D. I designed and programmed the perspective switch, the key, door and pressure-plate system, vanishing push boxes, and four levels that end in one continuous level where every mechanic feeds the next.</p>
+                        <div class="tags"><span>Godot</span><span>GDScript</span><span>Level design</span></div>
+                        <div class="stage-links">
+                            <a href="mdev26.html"><i class="fa-solid fa-circle-info"></i> Details</a>
+                            <a href="https://richy2308.itch.io/switch-out" target="_blank" rel="noopener"><i class="fa-brands fa-itch-io"></i> Itch.io</a>
+                        </div>
                     </div>
+                    <a class="stage-media" href="mdev26.html" aria-label="Switch-Out details">
+                        <img src="mdev26-ledge-25d.png" alt="" loading="lazy">
+                    </a>
+                </article>
+
+                <article class="stage">
+                    <div>
+                        <p class="stage-kind">Systems design document</p>
+                        <h3><a href="combat-prototype.html">Combat Prototype</a></h3>
+                        <p>An original design for a co-op action combat game inspired by SAO, replacing hotbar abilities with execution-driven melee, archery and voice-cast magic. It includes the Switch, a two-player defend-and-reposition mechanic, and a controlled-randomness approach to raid bosses.</p>
+                        <div class="tags"><span>Game design</span><span>Systems design</span><span>Unity</span></div>
+                        <div class="stage-links">
+                            <a href="combat-prototype.html"><i class="fa-solid fa-circle-info"></i> Read the design</a>
+                        </div>
+                    </div>
+                    <a class="stage-media" href="combat-prototype.html" aria-label="Combat prototype design">
+                        <i class="fa-solid fa-khanda fa-4x" aria-hidden="true"></i>
+                    </a>
+                </article>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 class="section-title" data-reveal>Skills</h2>
+            <div class="arsenal">
+                <div>
+                    <h3><i class="fa-solid fa-gamepad"></i> Engines</h3>
+                    <ul>
+                        <li>Unity</li>
+                        <li>Godot</li>
+                        <li>Unreal Engine</li>
+                        <li>Phaser 3, GDevelop</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3><i class="fa-solid fa-code"></i> Languages</h3>
+                    <ul>
+                        <li>C#</li>
+                        <li>C++</li>
+                        <li>Python</li>
+                        <li>JavaScript</li>
+                    </ul>
+                </div>
+                <div>
+                    <h3><i class="fa-solid fa-toolbox"></i> Tools</h3>
+                    <ul>
+                        <li>FMOD Studio</li>
+                        <li>Steamworks</li>
+                        <li>Unity Localization</li>
+                        <li>DOTween</li>
+                        <li>Git</li>
+                    </ul>
                 </div>
             </div>
+        </section>
 
-            <div class="project-card">
-                <a href="hellbent.html" style="text-decoration: none; color: inherit;">
-                    <div class="project-image" style="height: 200px;">
-                        <img src="Header.png" alt="Hellbent Action RPG" style="width: 100%; height: 100%; object-fit: cover;">
-                    </div>
-                </a>
-                <div class="project-info">
-                    <h3><a href="hellbent.html" style="text-decoration: none; color: inherit;">Hellbent</a></h3>
-                    <p>An action RPG where I serve as a gameplay and UI/UX programmer. Responsibilities include developing modular equipment systems, designing complex AI boss encounters—including distinctive fights against Brutus, The Demon King, and Pergius, Lord of Ruin—and implementing user interface mechanics with extensive localization support.</p>
-                    <div class="tags">
-                        <span>Unity</span>
-                        <span>C#</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="hellbent.html"><i class="fa-solid fa-circle-info"></i> More Details</a>
-                        <a href="https://store.steampowered.com/app/4694770/HELLBENT/" target="_blank"><i class="fa-brands fa-steam"></i> Steam</a>
-                    </div>
-                </div>
+        <section id="contact" class="section contact">
+            <h2 class="section-title" data-reveal>Contact</h2>
+            <p class="contact-line">Want to make something together, or talk about one of my games? Send me an email.</p>
+            <a class="contact-mail" href="mailto:hobenson57@gmail.com">hobenson57@gmail.com</a>
+            <div class="social-links">
+                <a href="https://github.com/benho612" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.linkedin.com/in/ben-ho-4857002bb/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://store.steampowered.com/app/4694770/HELLBENT/" target="_blank" rel="noopener" aria-label="Hellbent on Steam"><i class="fa-brands fa-steam"></i></a>
             </div>
+        </section>
+    </main>
 
-            <div class="project-card">
-                <a href="mdev26.html" style="text-decoration: none; color: inherit;">
-                    <div class="project-image" style="height: 200px;">
-                        <img src="mdev26-ledge-25d.png" alt="Switch-Out puzzle platformer" style="width: 100%; height: 100%; object-fit: cover;">
-                    </div>
-                </a>
-                <div class="project-info">
-                    <h3><a href="mdev26.html" style="text-decoration: none; color: inherit;">Switch-Out</a></h3>
-                    <p>A puzzle platformer made for the MDEV 26 game jam in 10 days, where one key flips the level between 2.5D and 2D. I designed and programmed the perspective switch, the key, door and pressure-plate interaction system, vanishing push boxes, and four levels, ending in one continuous level where every mechanic feeds the next.</p>
-                    <div class="tags">
-                        <span>Godot</span>
-                        <span>GDScript</span>
-                        <span>Game Design</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="mdev26.html"><i class="fa-solid fa-circle-info"></i> More Details</a>
-                        <a href="https://richy2308.itch.io/switch-out" target="_blank"><i class="fa-brands fa-itch-io"></i> Itch.io</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="project-card">
-                <a href="combat-prototype.html" style="text-decoration: none; color: inherit;">
-                    <div class="project-image" style="height: 200px; background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); display: flex; align-items: center; justify-content: center; color: var(--accent-color);">
-                        <i class="fa-solid fa-khanda fa-3x"></i>
-                    </div>
-                </a>
-                <div class="project-info">
-                    <h3><a href="combat-prototype.html" style="text-decoration: none; color: inherit;">Combat Prototype</a></h3>
-                    <p>An original systems-design document for an SAO-inspired co-op action combat game, replacing hotbar abilities with execution-driven melee, archery, and voice-cast magic. Designed the Switch mechanic, a two-player cooperative defense/reposition system, and a controlled-randomness approach to raid boss design.</p>
-                    <div class="tags">
-                        <span>Game Design</span>
-                        <span>Unity</span>
-                        <span>Systems Design</span>
-                    </div>
-                    <div class="project-links">
-                        <a href="combat-prototype.html"><i class="fa-solid fa-circle-info"></i> More Details</a>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <section id="skills" class="skills-section">
-        <h2>Technical Arsenal</h2>
-        <div class="skills-container">
-            <div class="skill-category">
-                <h3><i class="fa-solid fa-gamepad"></i> Game Engines</h3>
-                <ul>
-                    <li>Unity</li>
-                    <li>Godot</li>
-                    <li>Unreal Engine</li>
-                    <li>Phaser 3 / Gdevelop</li>
-                </ul>
-            </div>
-            <div class="skill-category">
-                <h3><i class="fa-solid fa-code"></i> Programming Languages</h3>
-                <ul>
-                    <li>C# / C++</li>
-                    <li>Python</li>
-                    <li>JavaScript</li>
-                </ul>
-            </div>
-        </div>
-    </section>
-
-    <footer id="contact">
-        <h2>Get In Touch</h2>
-        <p>I'm always looking to collaborate on innovative projects or technical challenges.</p>
-        <div class="social-links">
-            <a href="https://github.com/benho612" target="_blank"><i class="fa-brands fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/ben-ho-4857002bb/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="mailto:hobenson57@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-        </div>
-        <p class="copyright">&copy; 2026 Ben Ho. Built with passion.</p>
+    <footer>
+        <p class="copyright">&copy; 2026 Ben Ho</p>
     </footer>
 
     <script src="script.js"></script>
