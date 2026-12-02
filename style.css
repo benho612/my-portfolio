@@ -747,6 +747,31 @@ div.project-header-img { display: grid; place-items: center; background: linear-
 .ui-item p, .video-item p, .shot-item p { font: italic 800 1.3rem/1.15 var(--display); text-transform: uppercase; color: var(--foam); margin-bottom: 0.25rem; }
 .ui-item span, .video-item span, .shot-item span { display: block; font-size: 0.95rem; color: var(--mist); }
 
+/* a looping clip recorded from the game (BlackSmith): 16 frames in a 4 x 4 sheet, set as --sheet, shown one at a time */
+.flipbook {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    margin-bottom: 0.8rem;
+    background: var(--abyss-2) var(--sheet) 0 0 / 400% 400% no-repeat;
+    clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+    border-left: 3px solid var(--surge);
+    animation: flip 2.7s step-end infinite;
+}
+.stage-media .flipbook { height: 100%; margin: 0; clip-path: none; border: 0; }
+@keyframes flip {
+    0% { background-position: 0% 0%; }           6.25% { background-position: 33.333% 0%; }
+    12.5% { background-position: 66.667% 0%; }    18.75% { background-position: 100% 0%; }
+    25% { background-position: 0% 33.333%; }      31.25% { background-position: 33.333% 33.333%; }
+    37.5% { background-position: 66.667% 33.333%; } 43.75% { background-position: 100% 33.333%; }
+    50% { background-position: 0% 66.667%; }      56.25% { background-position: 33.333% 66.667%; }
+    62.5% { background-position: 66.667% 66.667%; } 68.75% { background-position: 100% 66.667%; }
+    75% { background-position: 0% 100%; }         81.25% { background-position: 33.333% 100%; }
+    87.5% { background-position: 66.667% 100%; }  93.75% { background-position: 100% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .flipbook { animation: none; background-position: 66.667% 66.667%; } /* a still from late in the clip, the work done */
+}
+
 .update-badge {
     display: inline-block;
     padding: 0.15rem 1rem;
