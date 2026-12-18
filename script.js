@@ -93,4 +93,47 @@
         window.addEventListener('resize', spy);
         spy();
     }
+
+    // Project page tabs (Oathspire): a click, the arrow keys or the address's # picks the panel.
+    var tablist = document.querySelector('[role="tablist"]');
+    if (tablist) {
+        var tabs = Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
+        var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+        var choose = function (i) {
+            tabs.forEach(function (t, k) {
+                var on = k === i;
+                t.setAttribute('aria-selected', on ? 'true' : 'false');
+                t.tabIndex = on ? 0 : -1;
+                panels[k].hidden = !on;
+                // a video in a hidden panel would go on playing unseen
+                if (!on) panels[k].querySelectorAll('video').forEach(function (v) { v.pause(); });
+            });
+        };
+        var show = function (i) { choose(i); history.replaceState(null, '', '#' + panels[i].id); };
+        tabs.forEach(function (t, i) {
+            t.addEventListener('click', function () { show(i); });
+            t.addEventListener('keydown', function (e) {
+                var next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+                if (next === undefined) return;
+                e.preventDefault();
+                next = (next + tabs.length) % tabs.length;
+                show(next);
+                tabs[next].focus();
+            });
+        });
+        // The address can point into either panel: open that one and bring the place into view (for a panel, its tabs).
+        var follow = function () {
+            var target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+            if (!target) return;
+            panels.forEach(function (p, k) {
+                if (!p.contains(target)) return;
+                choose(k);
+                (target === p ? tablist : target).scrollIntoView();
+            });
+        };
+        window.addEventListener('hashchange', follow);
+        follow();
+        // A fresh load's own jump to the # came while its panel was still hidden: go there again once the page has its length.
+        window.addEventListener('load', follow);
+    }
 })();

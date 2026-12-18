@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oathspire Chronicles | Ben Ho</title>
+    <meta name="description" content="Oathspire Chronicles, a four-player co-op action RPG inspired by Sword Art Online, where the sword you forge is the sword you fight with. Gameplay trailer and a look behind the scenes, by Ben Ho.">
+    <script>
+        // Before the first paint, so the tabs show one panel from the start (without scripts, both panels show)
+        document.documentElement.classList.add('js');
+    </script>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="tide" aria-hidden="true"></div>
+
+    <nav class="cmd" aria-label="Main">
+        <a href="index.html" class="cmd-logo">Ben Ho</a>
+        <ul>
+            <li style="--i:0"><a href="index.html#profile">Profile</a></li>
+            <li style="--i:1"><a href="index.html#projects" aria-current="page">Projects</a></li>
+            <li style="--i:2"><a href="hellbent.html">Hellbent</a></li>
+            <li style="--i:3"><a href="index.html#skills">Skills</a></li>
+            <li style="--i:4"><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <div class="page">
+
+    <section class="project-detail-section">
+        <header class="detail-hero">
+            <video data-loop autoplay muted loop playsinline preload="metadata" poster="media/oathspire/oathspire-loop.jpg" aria-hidden="true">
+                <source src="media/oathspire/oathspire-loop.mp4" type="video/mp4">
+            </video>
+            <a href="index.html#projects" class="back-link"><i class="fa-solid fa-arrow-left"></i> All projects</a>
+            <h1 class="detail-title">Oathspire Chronicles</h1>
+            <p class="detail-lede">A four-player co-op action RPG inspired by Sword Art Online, where the sword you forge is the sword you fight with.</p>
+            <a href="#trailer" class="btn"><i class="fa-solid fa-play"></i> Watch the trailer</a>
+        </header>
+
+        <div class="project-meta">
+            <div class="meta-item"><strong>Role</strong>Solo: design, programming and simulation</div>
+            <div class="meta-item"><strong>Engine and tools</strong>Unity 6, C#, URP, Netcode for GameObjects, Steamworks, Blender, Aseprite, Claude Code</div>
+            <div class="meta-item"><strong>Status</strong>Pre-alpha, in development since November 2026</div>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Oathspire Chronicles">
+            <button type="button" class="tab" role="tab" id="tab-game" aria-controls="game" aria-selected="true"><i class="fa-solid fa-gamepad" aria-hidden="true"></i> The game</button>
+            <button type="button" class="tab" role="tab" id="tab-behind" aria-controls="behind" aria-selected="false" tabindex="-1"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Behind the scenes</button>
+        </div>
+
+        <!-- ============ The game: what it is and how it plays ============ -->
+        <div class="project-body tab-panel" id="game" role="tabpanel" aria-labelledby="tab-game" tabindex="0">
+            <figure class="trailer reel" id="trailer">
+                <div class="reel-frame">
+                    <video controls playsinline preload="metadata" poster="media/oathspire/oathspire-trailer.jpg">
+                        <source src="media/oathspire/oathspire-trailer.mp4" type="video/mp4">
+                        <a href="media/oathspire/oathspire-trailer.mp4">Download the gameplay trailer (MP4, 22 MB)</a>
+                    </video>
+                </div>
+                <figcaption>Gameplay trailer, recorded in the current build. Music: <a href="https://opengameart.org/content/battle-theme-a">Battle Theme A</a> by cynicmusic (CC0). The interface style and the game's sounds are placeholders.</figcaption>
+            </figure>
+
+            <h3 id="overview">A tower climbed together</h3>
+            <p>Oathspire Chronicles is inspired by <em>Sword Art Online</em>: up to four players climb a tower floor by floor, and every fight is built to be won together, with party moves like the Switch and three jobs that cover each other.</p>
+            <p>What it adds is the forge. In most action RPGs crafting is a menu and a progress bar. Here every sword begins as the player's own drawing and is made the way a modern bladesmith makes one. Its quality comes from skill and choices, never from a recipe, and the sword its maker forges is the one they carry up the tower.</p>
+
+            <div class="ui-gallery">
+                <div class="ui-item wide">
+                    <img src="media/oathspire/party.jpg" alt="First person with a forged blade and a wand, beside party members Kael and Rin, facing the Duelist; the party's health bars at the top left" width="1600" height="900" loading="lazy">
+                    <p>A party of three on floor 1</p>
+                    <span>Every member's health on the left, the foe's weakness over its head, and the chains the sword in hand can open along the bottom.</span>
+                </div>
+            </div>
+
+            <h4 id="forge-to-fight">What the forge measures, the fight uses</h4>
+            <div class="table-wrap">
+                <table class="tuning-table">
+                    <thead><tr><th>The forge measures</th><th>The fight uses</th></tr></thead>
+                    <tbody>
+                        <tr><td>Blade length</td><td>Reach</td></tr>
+                        <tr><td>Weight and balance</td><td>Swing speed, and the strength the sword asks</td></tr>
+                        <tr><td>A keen, hard edge</td><td>Cut damage</td></tr>
+                        <tr><td>A fine point</td><td>Thrust damage, on a straight, stiff section</td></tr>
+                        <tr><td>Temper and flaws</td><td>How well it blocks</td></tr>
+                        <tr><td>An elemental quench</td><td>Elemental hits, three times as hard on a weak foe</td></tr>
+                        <tr><td>The drawn shape</td><td>The sword in hand, at its true size</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>Nothing is rolled. Two well-made swords differ in rhythm and reach, not in worth.</p>
+
+            <h3 id="party">Built so the climb needs a party</h3>
+            <div class="pillar-grid">
+                <div class="pillar-card">
+                    <i class="fa-solid fa-crosshairs" aria-hidden="true"></i>
+                    <h4>Foes pick their target</h4>
+                    <p>Each foe hunts whoever hurts it most, and bosses go for the wounded and the bunched, so partners cover each other.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                    <h4>Trials only a team can pass</h4>
+                    <p>In a party the Gatewarden adds trials: share its strike standing together, then scatter, hold two seals at once, free a chained friend.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="fa-solid fa-hammer" aria-hidden="true"></i>
+                    <h4>A smith in every party</h4>
+                    <p>Ask a friend to forge your next sword. They make it in their own forge and hand it over, and it keeps its maker's name.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="fa-solid fa-network-wired" aria-hidden="true"></i>
+                    <h4>Online, up to four</h4>
+                    <p>Steam lobbies and invites, or a direct address. The host checks every hit. Alone, two party bots fight beside you.</p>
+                </div>
+            </div>
+
+            <h4 id="switch">The Switch: trade places mid-fight</h4>
+            <p>Sword Art Online's party technique, built out into a set of team moves.</p>
+            <div class="ui-gallery">
+                <div class="ui-item wide">
+                    <img src="media/oathspire/switch.jpg" alt="The Switch cut-in: a band across the screen shows Rin's face and the word SWITCH as Rin dashes in front of the Duelist" width="1600" height="900" loading="lazy">
+                    <p>Rin answers the call</p>
+                    <span>The cut-in flashes the face of whoever came in, as they dash in front of the foe.</span>
+                </div>
+            </div>
+            <ul>
+                <li><strong>Parry:</strong> a player throws off the foe's blow. It reels, guard down.</li>
+                <li><strong>Call:</strong> they press G, and a field of light opens on the floor round them.</li>
+                <li><strong>Switch in:</strong> a partner standing in it presses G and dashes in, and the caller dashes clear.</li>
+                <li><strong>Twice as hard:</strong> the foe turns on the partner, and while it reels everyone but the parrier hits twice as hard.</li>
+                <li><strong>Take the blow:</strong> switch in as the foe swings at a friend and its blow is yours, parried as it lands. It reels 1.6 times as long.</li>
+                <li><strong>Stagger switch:</strong> step back from a foe you staggered and time holds for a second, every foe frozen, while a partner dives in.</li>
+                <li><strong>Boost:</strong> plant, and a partner leaps off you into a plunging strike, cutting 1.8 times as hard until they land.</li>
+            </ul>
+            <p>Three charges each, back every 20 seconds. Party bots call and answer every move, so it can be played alone.</p>
+
+            <h3 id="jobs">Three jobs, and each covers the others</h3>
+            <p>The weapon in hand is the job, so a player can change it between fights.</p>
+            <div class="pillar-grid">
+                <div class="pillar-card">
+                    <i class="fa-solid fa-khanda" aria-hidden="true"></i>
+                    <h4>Swordsman</h4>
+                    <p>Up close, holds the foe's eye. Draws each cut with the mouse, parries along the line that warns of every blow, and fights with the sword they forged, at its true size.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="fa-solid fa-bullseye" aria-hidden="true"></i>
+                    <h4>Archer</h4>
+                    <p>From afar, breaks its stance. Arrows wear down a foe's stance, twice as hard in the head. An archer marks a foe for 25% more party damage or binds it, and shoots elemental arrowheads made at the forge.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="fa-solid fa-wand-sparkles" aria-hidden="true"></i>
+                    <h4>Mage</h4>
+                    <p>Any range, spells from runes. Writes spells from four runes, 256 in all: Frost slows, Earth breaks stances, Fire hits hardest. A wand in a swordsman's off hand makes a Spellblade.</p>
+                </div>
+            </div>
+            <div class="shot-gallery">
+                <div class="shot-item">
+                    <img src="media/oathspire/cut.jpg" alt="A drawn cut lands on the Duelist's head: the words OPEN and HEAD and 56 damage pop over the hit" width="1600" height="900" loading="lazy">
+                    <p>Draw the cut</p>
+                    <span>Hold the mouse and draw: the line's direction picks the swing, and the blade follows it. Cut from the side its guard isn't on and the foe is open.</span>
+                </div>
+                <div class="shot-item">
+                    <img src="media/oathspire/bow.jpg" alt="An archer's view down a drawn bow at the Duelist, locked on, with the bow's eight skills along the bottom" width="1600" height="900" loading="lazy">
+                    <p>Draw the bow</p>
+                    <span>The string comes back as the view narrows. Let go and the arrow flies where the dot points, as hard as the string was drawn.</span>
+                </div>
+                <div class="shot-item">
+                    <img src="media/oathspire/chant.jpg" alt="Mid-chant with a staff: three runes read, and the four effect runes wait round the Duelist" width="1600" height="900" loading="lazy">
+                    <p>Write a spell</p>
+                    <span>Fire, Sphere and Descend are read, and the four effects wait round the foe.</span>
+                </div>
+            </div>
+
+            <h4 id="runes">Spells written in four runes</h4>
+            <p>A spell is four words: an element, a shape, a motion and an effect. Each is a rune dragged from the middle of the screen one of four ways, so there are 256 spells, from a meteor to an enchanted blade. Begin a chant, drag a rune for each word, then click to cast. Saved spells sit on the skill wheel and recite themselves, and each costs 18 to 38 of 100 mana, which refills 6 a second.</p>
+            <div class="ui-gallery">
+                <div class="ui-item wide">
+                    <img src="media/oathspire/meteor.jpg" alt="A meteor of fire falls on the Duelist while the party stands round it" width="1600" height="900" loading="lazy">
+                    <p>Up, up, down, up: a meteor</p>
+                    <span>Fire, Sphere, Descend, Blast, for 24 of the mage's 100 mana.</span>
+                </div>
+            </div>
+
+            <h3 id="forge">From a drawing to a finished blade</h3>
+            <p>No step is forced. A bad order makes a worse sword, never a blocked one, and holding Z turns time back.</p>
+            <div class="shot-gallery">
+                <div class="shot-item">
+                    <img src="media/oathspire/draft.jpg" alt="The drafting table: a flame-bladed sword inked on parchment, with the tang and its measurements pencilled in" width="1600" height="900" loading="lazy">
+                    <p>Draw it</p>
+                    <span>Ink a blade, guard, grip and pommel freehand or from a pattern. The table pencils in the tang, the thickness and the measurements.</span>
+                </div>
+                <div class="shot-item">
+                    <img src="media/oathspire/cast.jpg" alt="The casting bench: a flat bar of Embersteel turning over a circle of light, its form and metal chosen on either side" width="1600" height="900" loading="lazy">
+                    <p>Cast it</p>
+                    <span>Choose the stock's form, size and metal. Steel is free; Moonsilver, Starfall iron, Skyglass and the rest come back from the tower.</span>
+                </div>
+                <div class="shot-item">
+                    <img src="media/oathspire/anvil.jpg" alt="Forging a glowing bar on the anvil, with views of the bar from above and from the side" width="1600" height="900" loading="lazy">
+                    <p>Forge it</p>
+                    <span>Heat decides what moves: cold blows crack the steel, white heat burns it away. Every blow keeps the bar's volume.</span>
+                </div>
+                <div class="shot-item">
+                    <img src="media/oathspire/inspect.jpg" alt="Inspecting a finished wavy blade that glows orange, its ratings beside it: cut 65, thrust 73, durability 100" width="1600" height="900" loading="lazy">
+                    <p>Finish it</p>
+                    <span>Normalise, grind, harden, temper, straighten, polish, fit the hilt and sharpen. A metal's own shine, an elemental quench or a cleanly cut rune adds its light.</span>
+                </div>
+            </div>
+
+            <h3 id="bosses">Bosses that warn, then test</h3>
+            <div class="shot-gallery">
+                <div class="shot-item">
+                    <img src="media/oathspire/breath.jpg" alt="The Unquenched, a colossus of raw forge steel with a furnace burning in its chest, raises its glowing blade" width="1600" height="900" loading="lazy">
+                    <p>The Unquenched</p>
+                    <span>An optional colossus of raw forge steel: furnace breath down a wedge marked on the floor, a leap, then a white-hot rage.</span>
+                </div>
+                <div class="shot-item">
+                    <img src="media/oathspire/slam.jpg" alt="The Gatewarden readies an attack on the floor: the screen's edges glow red and rings close in round the middle over the word MOVE" width="1600" height="900" loading="lazy">
+                    <p>The Gatewarden</p>
+                    <span>Floor 1's boss: four phases, every floor attack marked with MOVE or JUMP, and trials only a party can pass.</span>
+                </div>
+            </div>
+
+            <p class="note">Sword Art Online is named only as an influence; Oathspire Chronicles is not connected with it or its owners.</p>
+
+            <div class="detail-cta"><a href="#behind" class="btn"><i class="fa-solid fa-screwdriver-wrench"></i> Behind the scenes</a></div>
+        </div>
+
+        <!-- ============ Behind the scenes: why, how it was built, and where it goes ============ -->
+        <div class="project-body tab-panel" id="behind" role="tabpanel" aria-labelledby="tab-behind" tabindex="0" hidden>
+            <h3 id="why">Why I'm making it</h3>
+            <p>I've played MMORPGs most of my life, and in almost every one of them crafting is a side system. You gather the materials, open a menu, press a button and watch a bar fill. Everyone who makes the same recipe gets the same sword. Because it's kept that simple, few players care about it, and because few players care about it, it stays simple.</p>
+            <p>I think crafting can be a role worth playing for its own sake, as deep as tanking or healing. Oathspire Chronicles started as two projects: <strong>BlackSmith</strong>, a bladesmithing prototype built to prove that making a single sword can be worth an evening, and a design document for a co-op action combat game inspired by Sword Art Online. In December they became one game. The forge gives every fighter a sword of their own, and the climb gives every sword a reason to exist. It's the first step toward the MMORPG I want to make, where crafting is a real player role rather than a menu beside the fighting.</p>
+
+            <h4>What it is built to prove</h4>
+            <div class="pillar-grid">
+                <div class="pillar-card">
+                    <i class="fa-solid fa-hand-fist" aria-hidden="true"></i>
+                    <h4>Skill, not a progress bar</h4>
+                    <p>A sword's quality comes from what you did: the heat you worked it at, where each blow landed, how evenly you quenched it. Two smiths with the same steel make different swords.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
+                    <h4>Every sword is yours</h4>
+                    <p>You draw the sword before you make it, so no two players' swords need look alike. In a shared world, a smith's work could be known by its shape.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
+                    <h4>Real rules first</h4>
+                    <p>The craft follows how steel really behaves. The fantasy layer (magic metals, elemental quenches, runes) changes the numbers and adds effects on top, never replaces the rules, so what a player learns stays true.</p>
+                </div>
+                <div class="pillar-card">
+                    <i class="fa-solid fa-people-group" aria-hidden="true"></i>
+                    <h4>Won together</h4>
+                    <p>Execution, not a rotation: every cut is drawn and every blow is read. The fights are tuned so a party that covers each other wins what one player can't.</p>
+                </div>
+            </div>
+
+            <h3 id="design">From a design document to a playable build</h3>
+            <p>Before any of the fighting was playable, I wrote a systems design document for it: execution over hotbars, three styles that each earn their skill differently, the Switch, and bosses that stay unpredictable without being unfair. Building it kept most of its ideas and changed some of the answers.</p>
+            <div class="table-wrap">
+                <table class="tuning-table">
+                    <thead><tr><th>Part</th><th>The design said</th><th>The build does</th></tr></thead>
+                    <tbody>
+                        <tr><td>Melee</td><td>Directional input read against the locked target; an attack held for about two seconds charges an uninterruptible Sword Art.</td><td>The cut is drawn with the mouse, and its direction picks the swing. Sword Skills come from a wheel, paid in focus won by parrying, dodging and landing hits. A two-handed cut held for 0.6 seconds is charged, and no guard turns it.</td></tr>
+                        <tr><td>Guard Switch</td><td>An ally calls for help against a blow; a partner reacts in time and guards to intercept it.</td><td>The Switch: a partner switches in to the caller's field and takes the foe's eye, and a blow aimed at the caller becomes theirs, parried as it lands.</td></tr>
+                        <tr><td>Vanguard Switch</td><td>A flanking ally dashes in and is thrown into position by the player up front.</td><td>Boost: a planted partner launches another into a plunging strike.</td></tr>
+                        <tr><td>Archery</td><td>Free aim, a three-layer loadout (bow, components, ammo), a glass cannon that needs a melee ally for cover.</td><td>Free aim with a draw that narrows the view, a bow of five parts that each trade one figure for another, elemental arrowheads from the forge, and arrows built to break a foe's stance for the party.</td></tr>
+                        <tr><td>Magic</td><td>Spells built from keywords, spoken or typed, read against a keyword dictionary, and stored mid-fight.</td><td>Four runes, each dragged one of four ways, make a spell word by word with no language to parse. Saved spells sit on the skill wheel.</td></tr>
+                        <tr><td>Bosses</td><td>Attacks drawn from a pool rather than a fixed script; targets picked by aggro or distance.</td><td>Each foe tracks every member's enmity. Bosses also favour the wounded and the bunched, and every floor attack is marked before it lands.</td></tr>
+                        <tr><td>Crafting</td><td>Materials, not gear, as drops, so crafters carry progression; commissions for when the right crafter is offline.</td><td>Foes drop metal, never swords. A party member can ask a smith for a sword; the smith forges it alone and hands it over when they next play together.</td></tr>
+                        <tr><td>Scope</td><td>Session-based co-op for 2 to 8 players, with a crafting hub.</td><td>Online co-op for up to four, through Steam or a direct address, with the town as the hub and party bots for playing alone.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h4>Questions the build answered</h4>
+            <ul>
+                <li><strong>Is Determination raised by levelling or by use?</strong> By levelling: strength raises it. A sword heavier than the arm swings slower but lands each cut as much harder, so what it deals a second stays the same.</li>
+                <li><strong>Does a Sword Art root the player?</strong> Only at its end: the feet stay free through its hits, but its last hit leaves the fighter stiff for a moment, so using one is a commitment. A rushing skill carries the fighter itself.</li>
+                <li><strong>Do all three styles break a boss's stance equally?</strong> No. Every hit wears a foe's stance by its damage, but an arrow counts by its bow's stagger, twice in the head, and Earth spells break stances. The archer is there to stagger what the others cut.</li>
+                <li><strong>How does keyword magic survive translation?</strong> It doesn't need to: the runes are the words.</li>
+                <li><strong>A whitebox room or a scripted boss first?</strong> Both, in the end: a straw dummy to test cuts on, then a first floor with two bosses.</li>
+            </ul>
+
+            <h3 id="craft">The craft, step by step</h3>
+            <p>Every clip below was recorded from the game itself, staged with the game's own code. The same clips make up the in-game guide.</p>
+            <div class="shot-gallery">
+                <div class="shot-item">
+                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-draw-sheet.jpg')" role="img" aria-label="A sword being drawn on the blueprint, with the tang and measurements added by the table"></div>
+                    <p>Draw any sword</p>
+                    <span>Blade, guard, grip and pommel, each its own ink. The table lays in the tang, writes the measurements and judges the balance.</span>
+                </div>
+                <div class="shot-item">
+                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-saw-sheet.jpg')" role="img" aria-label="Two cuts sawn into the end of a bar to leave a tang"></div>
+                    <p>Saw along any line</p>
+                    <span>Lead the saw with the mouse. It cuts only as fast as it gets through the steel, and what comes free falls under physics.</span>
+                </div>
+                <div class="shot-item">
+                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-heat-sheet.jpg')" role="img" aria-label="The end of a bar heating through dull red, cherry, orange and yellow"></div>
+                    <p>Heat decides everything</p>
+                    <span>Steel moves at orange to yellow. Below a dull red the hammer only cracks it; past white it burns away.</span>
+                </div>
+                <div class="shot-item">
+                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-power-sheet.jpg')" role="img" aria-label="The power hammer drawing out a glowing bar"></div>
+                    <p>Power hammer</p>
+                    <span>Flat dies draw the bar long and taper it, both faces at once.</span>
+                </div>
+                <div class="shot-item">
+                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-hammer-sheet.jpg')" role="img" aria-label="Hand hammer blows forging a bevel near the edge of a hot bar"></div>
+                    <p>Hand hammer</p>
+                    <span>Strike near an edge and the face tips, forging a bevel. Lopsided work curls the blade, as it does for a real smith.</span>
+                </div>
+                <div class="shot-item">
+                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-harden-sheet.jpg')" role="img" aria-label="A glowing blade lowered point first into the oil"></div>
+                    <p>Harden</p>
+                    <span>Soaked at a bright cherry, then into the oil. Too cold and it stays soft; too hot and it grows brittle.</span>
+                </div>
+                <div class="shot-item">
+                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-temper-sheet.jpg')" role="img" aria-label="A blade's temper colours running from straw through bronze and purple to blue"></div>
+                    <p>Temper</p>
+                    <span>The colours are the oxide's record of the heat: straw, bronze, purple, then the spring blue a sword wants.</span>
+                </div>
+                <div class="shot-item">
+                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-hilt-sheet.jpg')" role="img" aria-label="Guard, grip and pommel fitted onto a ground blade"></div>
+                    <p>Fit the hilt</p>
+                    <span>Guard, grip and pommel, built from your drawing, then the tang peened over to lock them.</span>
+                </div>
+            </div>
+
+            <h3 id="built">What I built</h3>
+            <h4>The forge</h4>
+            <ul>
+                <li><strong>The steel as a stretching mesh:</strong> The first version stored the bar as 5&nbsp;mm cells, so metal moved by a blow waited until a whole cell's worth had gathered, then the bar jumped 5&nbsp;mm at once. I replaced it with a mesh of 2.5&nbsp;mm squares whose corners move freely. Each square keeps its volume, and its thickness is volume over area. A blow presses the squares under the hammer, and the stretch around it settles with an as-rigid-as-possible solver, so the bar grows a fraction of a millimetre per blow and its outline stays smooth.</li>
+                <li><strong>Forging physics:</strong> Heat-dependent plasticity, a crowned hammer face that touches the highest steel first, measured lateral spread (Tomlinson and Stringer) deciding how much a blow lengthens or widens the bar, bevel blows that curl the blade, edge blows, upsetting a bar stood on end, and a guillotine fuller that presses a groove into both faces.</li>
+                <li><strong>Heat treatment:</strong> Normalising cycles in the oven, a quench that hardens only the steel that was at the right heat, temper colours read from the oxide, warp from unnormalised steel pressed out in the jig, and a belt grinder whose friction can burn a temper back out of the edge.</li>
+                <li><strong>Draw any sword:</strong> A drafting table where each part is drawn freehand in its own ink. Closed shapes are found by flood fill, the table places the tang, handwrites the measurements in its own stroke font, and judges the balance from the weight of steel, brass and wood along the sword.</li>
+                <li><strong>Free-form saw:</strong> The saw cuts the mesh along whatever line the player leads it, at a speed set by the steel's thickness, and skates on hardened steel. The cut is dressed to a 1.2&nbsp;mm kerf, and pieces cut free become rigidbodies that fall off the anvil.</li>
+                <li><strong>Reading the steel:</strong> The aim mark lies on the steel's real surface and outlines the patch the next blow will press at the current charge, so the player can see where the bevel will land. The skin shows scale that grows on hot steel and is knocked off by the hammer, fresh facets, and a hammered face that tarnishes as it cools.</li>
+            </ul>
+            <h4>The fight and the party</h4>
+            <ul>
+                <li><strong>Drawn combat:</strong> A stroke drawn with the mouse is read as one of eight cuts or a thrust. The sword is held by the arm through inverse kinematics in poses set by hand, with the wrist and elbow kept to what a real arm can do, and each hit stops the blade for a share of its own swing, so a heavy cut bites longer.</li>
+                <li><strong>Warnings you can read:</strong> Every enemy blow is a line laid before the eyes as its wind-up starts, and it stays where the blow was aimed as the view turns, so a step aside slides it off the screen. A parry is drawn back along it.</li>
+                <li><strong>Online co-op:</strong> Up to four players over Netcode for GameObjects, through a transport I wrote on Steam's relays or at a direct address. The host checks every sword contact for reach, timing and line of sight before it counts, and each forged sword is packed to a couple of hundred kilobytes and streamed to the others, so everyone sees it at its true shape.</li>
+                <li><strong>Team moves:</strong> The Switch, the stagger switch and the boost, each a field of light on the floor, with a cut-in filmed live by a camera of its own. The stagger switch holds every foe for a second without pausing anything, since co-op can't pause.</li>
+                <li><strong>Enemies and bosses:</strong> Enmity per party member, guards that turn cuts from one side, hit zones for the head, sword arm and legs, weaknesses to quenched elements, and two bosses whose every floor attack is marked before it lands. In a party, the Gatewarden adds trials that need two or more players.</li>
+                <li><strong>Three jobs:</strong> The bow, built from five parts that each trade one figure for another, with eight skills of its own, and the mage's 256 spells from four runes, their mana checked by the host.</li>
+                <li><strong>Models from code:</strong> The hero, the bosses, the bow's parts and the world's kit are built from numbers in Blender Python scripts, so a change is an edit and a rerun.</li>
+                <li><strong>Testing:</strong> Every rule in the simulation and the fight has a self-check that runs when a scene starts. A randomized stress test drives 5,000 mixed blows, cuts and grinds through the real forge code; it found four separate causes of mesh collapse, including a solver that diverged in 32-bit floats, and now runs clean. Co-op is tested with a build and the editor on one machine.</li>
+            </ul>
+
+            <h3 id="mesh">From 5 mm cells to a stretching mesh</h3>
+            <p>The cell model was simple and fast, but it could not show a blow honestly: a hit in one place made steel far away jump all at once, and the edges stepped. The mesh costs about the same, 9 to 12&nbsp;ms a blow in the editor including the redraw, and still writes itself back into the cells after every blow, so heat, scale, grinding and scoring keep their simple grid.</p>
+            <div class="shot-gallery">
+                <div class="shot-item">
+                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-fuller-sheet.jpg')" role="img" aria-label="A guillotine fuller pressing a groove along a hot blade"></div>
+                    <p>Fuller</p>
+                    <span>Two rounded bars press both faces at once, so the groove never bows the blade, and the blade spreads.</span>
+                </div>
+                <div class="shot-item">
+                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-finish-sheet.jpg')" role="img" aria-label="The finished sword turning in the air"></div>
+                    <p>The finished sword</p>
+                    <span>Judged on the drawing, profile, centre line, hardness, temper, edge, straightness, finish and flaws.</span>
+                </div>
+            </div>
+
+            <h3 id="making-the-trailer">How the trailer was made</h3>
+            <p>The trailer isn't a screen recording. A script in the editor steps the game a fixed thirtieth of a second at a time, saves each frame at 1080p and records the game's own sound alongside it, so no frame is dropped however heavy the scene. The same scripts stage each moment through the game's own code: a cut drawn along a path, a parry timed to the warning, a boss's breath, a camera on a crane. I cut it in Blender's sequencer with title cards in this site's style. The music is Battle Theme A by cynicmusic, a public-domain (CC0) piece from OpenGameArt, shortened where it repeats itself so its last chord lands on the title. The game's own sounds, placeholders for now, play under it.</p>
+
+            <h3 id="next">Where it goes next</h3>
+            <p>Started in November 2026, the whole loop is already playable: the forge, the town, the first floor, a dungeon, two bosses, three jobs and online co-op. Most of the content, the final art and the sound are still to come.</p>
+            <div class="table-wrap">
+                <table class="tuning-table">
+                    <thead><tr><th>When</th><th>Milestone</th><th>What it means</th></tr></thead>
+                    <tbody>
+                        <tr><td>Dec 2026 to Feb 2027</td><td>Prove it</td><td>Co-op tested over the internet, the interface's own look, a Discord and the first playtests.</td></tr>
+                        <tr><td>Mar to May 2027</td><td>Grow the tower</td><td>Floors built from rolled rooms, floors 2 and 3 with their bosses, gems and quenchants won as drops, a closed playtest.</td></tr>
+                        <tr><td>Jun to Aug 2027</td><td>Find its voice</td><td>The Steam page and trailer, original music and sound, an art pass, a second playtest.</td></tr>
+                        <tr><td>Sep to Nov 2027</td><td>Show it</td><td>Floors 4 and 5, a demo in Steam Next Fest in October, netcode and performance work, balance from playtests.</td></tr>
+                        <tr><td>Dec 2027 to Feb 2028</td><td>Ship it</td><td>Content lock, fixes, press and launch.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <p class="note">Dates are a plan and may move.</p>
+
+            <div class="detail-cta"><a href="#game" class="btn ghost"><i class="fa-solid fa-gamepad"></i> Back to the game</a></div>
+        </div>
+    </section>
+
+    </div>
+
+    <footer>
+        <div class="social-links">
+            <a href="https://github.com/benho612" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/ben-ho-4857002bb/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="mailto:hobenson57@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        </div>
+        <p class="copyright">&copy; 2026 Ben Ho</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

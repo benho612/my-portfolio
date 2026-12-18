@@ -3,172 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BlackSmith | Ben Ho</title>
-    <meta name="description" content="BlackSmith, a first-person bladesmithing prototype in Unity: draw any sword, then forge, heat-treat, grind and fit it the way a modern bladesmith does.">
+    <title>BlackSmith is now Oathspire Chronicles | Ben Ho</title>
+    <!-- BlackSmith became the forge of Oathspire Chronicles: old links land on the game's page -->
+    <meta name="robots" content="noindex">
+    <link rel="canonical" href="oathspire.html">
+    <meta http-equiv="refresh" content="0; url=oathspire.html">
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-
-    <div class="tide" aria-hidden="true"></div>
-
-    <nav class="cmd" aria-label="Main">
-        <a href="index.html" class="cmd-logo">Ben Ho</a>
-        <ul>
-            <li style="--i:0"><a href="index.html#profile">Profile</a></li>
-            <li style="--i:1"><a href="index.html#projects" aria-current="page">Projects</a></li>
-            <li style="--i:2"><a href="hellbent.html">Hellbent</a></li>
-            <li style="--i:3"><a href="index.html#skills">Skills</a></li>
-            <li style="--i:4"><a href="index.html#contact">Contact</a></li>
-        </ul>
-    </nav>
-
     <div class="page">
-
-    <section class="project-detail-section">
-        <a href="index.html#projects" class="back-link"><i class="fa-solid fa-arrow-left"></i> All projects</a>
-
-        <img src="media/blacksmith/bs-header.jpg" alt="A tempered blade at a spring blue, lying on the anvil" class="project-header-img">
-
-        <h1 class="detail-title">BlackSmith</h1>
-
-        <div class="project-meta">
-            <div class="meta-item">
-                <strong>Role</strong>
-                Solo: design, simulation and game programming
-            </div>
-            <div class="meta-item">
-                <strong>Engine & Tools</strong>
-                Unity 6, C#, URP, Blender, Aseprite, Claude Code
-            </div>
-            <div class="meta-item">
-                <strong>Context</strong>
-                Personal prototype, 2026, in development
-            </div>
-        </div>
-
-        <div class="project-body">
-            <p><strong>BlackSmith</strong> is a first-person bladesmithing game in the spirit of the smithing in <em>Kingdom Come: Deliverance 2</em>, with one difference: you draw the sword yourself, any shape you like, and then make it the way a modern bladesmith does. Saw the bar, forge it under the power hammer and the hand hammer, normalise it, grind it, harden it in oil, temper it to a spring blue, straighten it in the jig, polish it, fit the hilt and sharpen it. The finished sword is judged against your own drawing.</p>
-            <p>Realism is the rulebook. Nothing is locked and no step is forced: every station does what it physically would, whenever you use it, and the steel remembers what was done to it. Doing things in the wrong order makes a worse sword, never a stuck game.</p>
-
-            <h3>Behind the scenes</h3>
-            <h4>Why a blacksmith</h4>
-            <p>I've played MMORPGs most of my life, and in almost every one of them crafting is a side system. You gather the materials, open a menu, press a button and watch a bar fill. Everyone who makes the same recipe gets the same sword. Because it's kept that simple, few players care about it, and because few players care about it, it stays simple.</p>
-            <p>I think crafting can be a role worth playing for its own sake, as deep as tanking or healing. BlackSmith is the first piece of an MMORPG I want to make, one where crafting is a real player system rather than a menu beside the fighting. If making a single sword is worth an evening here, the same craft can carry a player's whole career in a shared world.</p>
-
-            <h4>What it is built to prove</h4>
-            <div class="pillar-grid">
-                <div class="pillar-card">
-                    <i class="fa-solid fa-hand-fist" aria-hidden="true"></i>
-                    <h4>Skill, not a progress bar</h4>
-                    <p>A sword's quality comes from what you did: the heat you worked it at, where each blow landed, how evenly you quenched it. Two smiths with the same steel make different swords.</p>
-                </div>
-                <div class="pillar-card">
-                    <i class="fa-solid fa-pen-ruler" aria-hidden="true"></i>
-                    <h4>Every sword is yours</h4>
-                    <p>You draw the sword before you make it, so no two players' swords need look alike. In a shared world, a smith's work could be known by its shape.</p>
-                </div>
-                <div class="pillar-card">
-                    <i class="fa-solid fa-scale-balanced" aria-hidden="true"></i>
-                    <h4>Real rules first</h4>
-                    <p>The craft follows how steel really behaves. The planned fantasy layer (magic metals, elemental quenches, runes) changes the numbers and adds effects on top, never replaces the rules, so what a player learns stays true.</p>
-                </div>
-                <div class="pillar-card">
-                    <i class="fa-solid fa-route" aria-hidden="true"></i>
-                    <h4>Learn by doing</h4>
-                    <p>Nothing is locked and no step is forced. Doing things in the wrong order makes a worse sword, never a stuck game, so players learn the craft the way smiths do.</p>
-                </div>
-            </div>
-
-            <h4>Where it goes next</h4>
-            <p>The next questions are the ones an MMORPG would ask of it: materials that come from the world instead of a rack, swords that other players judge, buy and fight with, and a smith whose name is built on their work.</p>
-
-            <h3>The craft, step by step</h3>
-            <p>Every clip below was recorded from the game itself, staged with the game's own code. The same clips make up the in-game guide.</p>
-
-            <div class="shot-gallery">
-                <div class="shot-item">
-                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-draw-sheet.jpg')" role="img" aria-label="A sword being drawn on the blueprint, with the tang and measurements added by the table"></div>
-                    <p>Draw any sword</p>
-                    <span>Blade, guard, grip and pommel, each its own ink. The table lays in the tang, writes the measurements and judges the balance.</span>
-                </div>
-                <div class="shot-item">
-                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-saw-sheet.jpg')" role="img" aria-label="Two cuts sawn into the end of a bar to leave a tang"></div>
-                    <p>Saw along any line</p>
-                    <span>Lead the saw with the mouse. It cuts only as fast as it gets through the steel, and what comes free falls under physics.</span>
-                </div>
-                <div class="shot-item">
-                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-heat-sheet.jpg')" role="img" aria-label="The end of a bar heating through dull red, cherry, orange and yellow"></div>
-                    <p>Heat decides everything</p>
-                    <span>Steel moves at orange to yellow. Below a dull red the hammer only cracks it; past white it burns away.</span>
-                </div>
-                <div class="shot-item">
-                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-power-sheet.jpg')" role="img" aria-label="The power hammer drawing out a glowing bar"></div>
-                    <p>Power hammer</p>
-                    <span>Flat dies draw the bar long and taper it, both faces at once.</span>
-                </div>
-                <div class="shot-item">
-                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-hammer-sheet.jpg')" role="img" aria-label="Hand hammer blows forging a bevel near the edge of a hot bar"></div>
-                    <p>Hand hammer</p>
-                    <span>Strike near an edge and the face tips, forging a bevel. Lopsided work curls the blade, as it does for a real smith.</span>
-                </div>
-                <div class="shot-item">
-                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-harden-sheet.jpg')" role="img" aria-label="A glowing blade lowered point first into the oil"></div>
-                    <p>Harden</p>
-                    <span>Soaked at a bright cherry, then into the oil. Too cold and it stays soft; too hot and it grows brittle.</span>
-                </div>
-                <div class="shot-item">
-                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-temper-sheet.jpg')" role="img" aria-label="A blade's temper colours running from straw through bronze and purple to blue"></div>
-                    <p>Temper</p>
-                    <span>The colours are the oxide's record of the heat: straw, bronze, purple, then the spring blue a sword wants.</span>
-                </div>
-                <div class="shot-item">
-                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-hilt-sheet.jpg')" role="img" aria-label="Guard, grip and pommel fitted onto a ground blade"></div>
-                    <p>Fit the hilt</p>
-                    <span>Guard, grip and pommel, built from your drawing, then the tang peened over to lock them.</span>
-                </div>
-            </div>
-
-            <h3>My Contributions</h3>
-            <ul>
-                <li><strong>The steel as a stretching mesh:</strong> The first version stored the bar as 5&nbsp;mm cells, so metal moved by a blow waited until a whole cell's worth had gathered, then the bar jumped 5&nbsp;mm at once. I replaced it with a mesh of 2.5&nbsp;mm squares whose corners move freely. Each square keeps its volume, and its thickness is volume over area. A blow presses the squares under the hammer, and the stretch around it settles with an as-rigid-as-possible solver, so the bar grows a fraction of a millimetre per blow and its outline stays smooth.</li>
-                <li><strong>Forging physics:</strong> Heat-dependent plasticity, a crowned hammer face that touches the highest steel first, measured lateral spread (Tomlinson and Stringer) deciding how much a blow lengthens or widens the bar, bevel blows that curl the blade, edge blows, upsetting a bar stood on end, and a guillotine fuller that presses a groove into both faces.</li>
-                <li><strong>Heat treatment:</strong> Normalising cycles in the oven, a quench that hardens only the steel that was at the right heat, temper colours read from the oxide, warp from unnormalised steel pressed out in the jig, and a belt grinder whose friction can burn a temper back out of the edge.</li>
-                <li><strong>Draw any sword:</strong> A drafting table where each part is drawn freehand in its own ink. Closed shapes are found by flood fill, the table places the tang, handwrites the measurements in its own stroke font, and judges the balance from the weight of steel, brass and wood along the sword.</li>
-                <li><strong>Free-form saw:</strong> The saw cuts the mesh along whatever line the player leads it, at a speed set by the steel's thickness, and skates on hardened steel. The cut is dressed to a 1.2&nbsp;mm kerf, and pieces cut free become rigidbodies that fall off the anvil.</li>
-                <li><strong>Reading the steel:</strong> The aim mark lies on the steel's real surface and outlines the patch the next blow will press at the current charge, so the player can see where the bevel will land. The skin shows scale that grows on hot steel and is knocked off by the hammer, fresh facets, and a hammered face that tarnishes as it cools.</li>
-                <li><strong>Testing:</strong> Every rule in the simulation has a self-check that runs when the game starts. A randomized stress test drives 5,000 mixed blows, cuts and grinds through the real game code. It found four separate causes of mesh collapse, including a solver that diverged in 32-bit floats; after the fixes it runs clean.</li>
-            </ul>
-
-            <h3>From 5 mm cells to a stretching mesh</h3>
-            <p>The cell model was simple and fast, but it could not show a blow honestly: a hit in one place made steel far away jump all at once, and the edges stepped. The mesh costs about the same, 9 to 12&nbsp;ms a blow in the editor including the redraw, and still writes itself back into the cells after every blow, so heat, scale, grinding and scoring keep their simple grid.</p>
-
-            <div class="shot-gallery">
-                <div class="shot-item">
-                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-fuller-sheet.jpg')" role="img" aria-label="A guillotine fuller pressing a groove along a hot blade"></div>
-                    <p>Fuller</p>
-                    <span>Two rounded bars press both faces at once, so the groove never bows the blade, and the blade spreads.</span>
-                </div>
-                <div class="shot-item">
-                    <div class="flipbook" style="--sheet: url('media/blacksmith/bs-finish-sheet.jpg')" role="img" aria-label="The finished sword turning in the air"></div>
-                    <p>The finished sword</p>
-                    <span>Judged on the drawing, profile, centre line, hardness, temper, edge, straightness, finish and flaws.</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
+        <section class="project-detail-section">
+            <p>BlackSmith is now the forge of <a href="oathspire.html">Oathspire Chronicles</a>.</p>
+        </section>
     </div>
-
-    <footer>
-        <div class="social-links">
-            <a href="https://github.com/benho612" target="_blank"><i class="fa-brands fa-github"></i></a>
-            <a href="https://www.linkedin.com/in/ben-ho-4857002bb/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="mailto:hobenson57@gmail.com"><i class="fa-solid fa-envelope"></i></a>
-        </div>
-        <p class="copyright">&copy; 2026 Ben Ho</p>
-    </footer>
-
-    <script src="script.js"></script>
 </body>
 </html>
